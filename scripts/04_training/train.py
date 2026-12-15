@@ -31,8 +31,8 @@ OPTIONS
 USAGE
   python scripts/04_training/train.py --source-dataset cbis --source-manifest results/03_processing/final/cbis/processed_manifest.csv --source-root data/processed/cbis --target-dataset tompei --target-manifest results/03_processing/final/tompei/processed_manifest.csv --target-root data/processed/tompei --arm B --seed 0 --exclusions manifests/exclusions.csv --out runs/cbis2tompei_B_s0
 STATUS
-  A CPU smoke run (48 training images, 1 epoch, 288 x 224) completed and its outputs were checked against the manifests.  Not yet run: the GPU path (AMP),
-  several epochs with early stopping, --finetune-frac, --permute-labels in a training run, --track-energy and the full-size image cache.
+  Used for every run of the thesis (EfficientNet-B0 and B3, GPU with mixed precision, early stopping, fine-tuning and the shuffled-label controls).
+  The repetition of overflowed batches in float32 (PRED_STATS) was added for EfficientNet-B3; the EfficientNet-B0 runs were made without it.
 """
 import argparse, json, math, platform, random, sys, time
 from pathlib import Path
