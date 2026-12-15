@@ -1,0 +1,46 @@
+# command: /kaggle/input/datasets/norabolivarlopez/mammograms/scripts/04_training/train.py --source-dataset cbis --source-manifest /kaggle/input/datasets/norabolivarlopez/mammograms/cbis_processed_manifest.csv --source-root /kaggle/input/datasets/norabolivarlopez/mammograms/CBIS-DDSM --target-dataset tompei --target-manifest /kaggle/input/datasets/norabolivarlopez/mammograms/tompei_processed_manifest.csv --target-root /kaggle/input/datasets/norabolivarlopez/mammograms/TOMPEI --arm B --seed 2 --height 1152 --width 896 --cache-dir /kaggle/working/cache --out /kaggle/working/runs_1152/cbis2tompei_B_s2 --exclusions /kaggle/input/datasets/norabolivarlopez/mammograms/exclusions.csv --finetune-frac 0.1 --batch-size 8 --grad-accum 2
+# run at 2026-12-01 10:52:02 | python 3.13.16 | numpy 2.1.3 | pandas 2.3.3
+train          1810 images |  977 patients | malignant share 0.514
+val             251 images |  133 patients | malignant share 0.530
+internal test   565 images |  317 patients | malignant share 0.473
+external       1396 images |  686 patients | malignant share 0.706
+pos_weight 0.944 | arm B | resolution 1152x896 | seed 2 | permuted labels: False
+arrays: source (3032, 1152, 896) | target (1412, 1152, 896) | mean grey level of the first training images 36.9
+device: Tesla T4 | amp True | torch 2.11.0+cu130 | torchvision 0.26.0+cu130
+epoch  1 | loss 0.6680 | val AUC 0.6235 | 104 s | 17.4 img/s
+epoch  2 | loss 0.6572 | val AUC 0.6197 | 88 s | 20.6 img/s
+epoch  3 | loss 0.6434 | val AUC 0.6642 | 87 s | 20.7 img/s
+epoch  4 | loss 0.6197 | val AUC 0.6637 | 87 s | 20.8 img/s
+epoch  5 | loss 0.6114 | val AUC 0.6678 | 87 s | 20.7 img/s
+epoch  6 | loss 0.5809 | val AUC 0.6491 | 87 s | 20.7 img/s
+epoch  7 | loss 0.5752 | val AUC 0.7030 | 88 s | 20.6 img/s
+epoch  8 | loss 0.5465 | val AUC 0.7631 | 88 s | 20.6 img/s
+epoch  9 | loss 0.5075 | val AUC 0.7746 | 88 s | 20.6 img/s
+epoch 10 | loss 0.4788 | val AUC 0.7548 | 88 s | 20.6 img/s
+epoch 11 | loss 0.4239 | val AUC 0.7665 | 88 s | 20.6 img/s
+epoch 12 | loss 0.3784 | val AUC 0.7948 | 88 s | 20.6 img/s
+epoch 13 | loss 0.3287 | val AUC 0.8046 | 88 s | 20.6 img/s
+epoch 14 | loss 0.2867 | val AUC 0.7812 | 88 s | 20.6 img/s
+epoch 15 | loss 0.2357 | val AUC 0.7741 | 88 s | 20.7 img/s
+epoch 16 | loss 0.1655 | val AUC 0.8059 | 88 s | 20.6 img/s
+epoch 17 | loss 0.1749 | val AUC 0.8059 | 88 s | 20.6 img/s
+epoch 18 | loss 0.1306 | val AUC 0.8007 | 88 s | 20.6 img/s
+epoch 19 | loss 0.1021 | val AUC 0.7914 | 88 s | 20.6 img/s
+epoch 20 | loss 0.0970 | val AUC 0.7951 | 88 s | 20.6 img/s
+epoch 21 | loss 0.0851 | val AUC 0.8004 | 88 s | 20.6 img/s
+epoch 22 | loss 0.0808 | val AUC 0.8015 | 88 s | 20.5 img/s
+early stop (patience 5)
+best validation AUC 0.8059 | training 2014 s | peak GPU memory 7.44 GB
+source_val                 AUC 0.806 [0.744, 0.864] | sens@90spec 0.459 | spec@90sens 0.517 | Brier 0.226 | ECE 0.193 | acc 0.737 F1 0.732 (n 251, malignant 133)
+threshold (Youden, source validation): 0.957
+internal_test              AUC 0.718 [0.669, 0.763] | sens@90spec 0.408 | spec@90sens 0.211 | Brier 0.304 | ECE 0.281 | acc 0.681 F1 0.627 (n 565, malignant 267)
+external                   AUC 0.528 [0.487, 0.567] | sens@90spec 0.140 | spec@90sens 0.129 | Brier 0.291 | ECE 0.291 | acc 0.700 F1 0.822 (n 1396, malignant 986)
+fine-tuning on 140 images of 68 target patients; evaluation on the other 1256 images
+external_rest_zero_shot    AUC 0.534 [0.494, 0.577] | sens@90spec 0.140 | spec@90sens 0.130 | Brier 0.290 | ECE 0.290 | acc 0.703 F1 0.824 (n 1256, malignant 888)
+epoch  1 | loss 0.7143 | val AUC - | 6 s | 20.4 img/s
+epoch  2 | loss 0.6100 | val AUC - | 6 s | 20.6 img/s
+epoch  3 | loss 0.4173 | val AUC - | 6 s | 20.6 img/s
+epoch  4 | loss 0.5341 | val AUC - | 6 s | 20.6 img/s
+epoch  5 | loss 0.3985 | val AUC - | 6 s | 20.6 img/s
+external_rest_finetuned    AUC 0.619 [0.583, 0.654] | sens@90spec 0.232 | spec@90sens 0.185 | Brier 0.289 | ECE 0.248 | acc 0.502 F1 0.521 (n 1256, malignant 888)
+written: /kaggle/working/runs_1152/cbis2tompei_B_s2

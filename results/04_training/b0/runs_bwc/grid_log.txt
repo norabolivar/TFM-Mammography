@@ -1,0 +1,14 @@
+# grid started 2026-12-01 11:27:19 | 12 jobs | resolution 576x448 | extra: --include-bwc
+start cbis2tompei_A_s0 at 11:27:19
+end   cbis2tompei_A_s0 | return code 0 | 495 s
+start cbis2tompei_B_s0 at 11:35:34
+end   cbis2tompei_B_s0 | return code 0 | 312 s
+start cbis2tompei_A_s1 at 11:40:46
+end   cbis2tompei_A_s1 | return code 0 | 287 s
+start cbis2tompei_B_s1 at 11:45:32
+end   cbis2tompei_B_s1 | return code 0 | 339 s
+start cbis2tompei_A_s2 at 11:51:12
+end   cbis2tompei_A_s2 | return code 0 | 389 s
+start cbis2tompei_B_s2 at 11:57:41
+end   cbis2tompei_B_s2 | return code 0 | 416 s
+# grid finished 2026-12-01 12:04:37 | failed: none

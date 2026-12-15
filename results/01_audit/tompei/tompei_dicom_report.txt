@@ -1,0 +1,91 @@
+# command: scripts\01_audit\index_tompei_dicom.py --dicom-root data\raw\tompei_cmmd\images --breasts results\01_audit\tompei\tompei_breasts.csv --out results\01_audit\tompei
+# run at 2026-11-28 19:53:57 | python 3.11.9 | pandas 3.1.1 | pydicom 3.0.2
+
+========================================================================
+1. DICOM headers
+========================================================================
+files 4162 | patients 1363 | by part: {'CMMD1': 1468, 'CMMD2': 2694} | PatientID != folder: 0
+ImageLaterality: {'L': 2136, 'R': 2026}
+ViewPosition raw (top 10): {'MISSING': 4162}
+view used: {'MLO': 2081, 'CC': 2081} | rows with raw view != used view: 0
+view code (first ViewCodeSequence item) vs view used:
+view         CC   MLO
+view_code            
+399162004  2081     0
+399368009     0  2081
+meaning stored with each code: {'399162004': 'cranio-caudal', '399368009': 'medio-lateral oblique'}
+PatientOrientation first value (as displayed: A = chest wall on the left, P = on the right) vs ImageLaterality:
+lat         L     R
+orient0            
+A        2136     0
+P           0  2026
+images whose orientation contradicts the side (L expects A, R expects P): 0
+duplicate SOPInstanceUID: 0
+sizes (top 8): {(2294, 1914): 4162} | distinct: 1
+photometric: {'MONOCHROME2': 4162} | bits: {8: 4160, 16: 2} | spacing missing: 0 | distinct spacings: 1
+manufacturer/model: {('', ''): 4162}
+series description (top 5): {'': 4162} | image comments (top 5): {'': 4162}
+(see tompei_header_dump.txt for every tag: look for the breast class tag the README says is in the image names)
+images per patient: {2: 645, 4: 718}
+images per breast (patient + header side): {2: 2081}
+views per breast: {'CC+MLO': 2081}
+
+========================================================================
+2. Join to the workbook (patient + header side)
+========================================================================
+images whose breast is not in the workbook: 0 (breasts: 0)
+workbook breasts without any image: 520
+cohort           excluded_quality  no_lesion  sens_invisible
+part  cls                                                   
+CMMD1 Exclusion                 9          0               0
+      Invisible                 0          0              64
+      Normal                    0        300               0
+CMMD2 Exclusion                 5          0               0
+      Invisible                 0          0              72
+      Normal                    0         70               0
+patients with an image side that the workbook lacks AND a workbook side with no image (suspected side label errors): 0
+Empty DataFrame
+Columns: [dicom_side, workbook_side_without_images]
+Index: []
+CMMD1 images in the workbook: 1468 (thesis quotes 2,214 for CMMD1) | by cohort: {'main': 1396, 'no_lesion': 64, 'excluded_quality': 6, 'sens_invisible': 2}
+header PatientAge vs workbook age (CMMD1 images): differ by more than 1 year in 0 of 1468
+images per breast by cohort, CMMD1:
+col_0               2
+cohort               
+excluded_quality    3
+main              698
+no_lesion          32
+sens_invisible      1
+view completeness of main-cohort breasts (CC+MLO = both views present):
+view
+CC+MLO    698
+main-cohort images by label and view:
+view    CC  MLO
+label          
+0.0    205  205
+1.0    493  493
+
+========================================================================
+3. Breasts the workbook flags as 'Reversed left and right'
+========================================================================
+images found under these breast keys:
+         breast view lat                                                                       path
+1640  D2-0048_L   CC   L  D2-0048\2011-07-18-93312\1-49275\48a946c2-4dca-4a75-b246-d7a2c28eaf5a.dcm
+1642  D2-0048_L  MLO   L  D2-0048\2011-07-18-93312\1-49275\e23d859b-10a1-4ea0-87ce-be77533ec32d.dcm
+1641  D2-0048_R   CC   R  D2-0048\2011-07-18-93312\1-49275\93909c46-3971-4c68-9ef2-96ddc916017b.dcm
+1643  D2-0048_R  MLO   R  D2-0048\2011-07-18-93312\1-49275\f9706296-5d35-406f-a160-f6fdd8ad7585.dcm
+1955  D2-0132_L   CC   L  D2-0132\2010-07-18-87267\1-12374\b14034c9-e839-46b0-a51b-07124bdb4357.dcm
+1957  D2-0132_L  MLO   L  D2-0132\2010-07-18-87267\1-12374\eaabdd67-87d2-47fc-8f98-da0b329fa680.dcm
+1954  D2-0132_R  MLO   R  D2-0132\2010-07-18-87267\1-12374\a08fab1b-431b-44fe-ab04-90952107673c.dcm
+1956  D2-0132_R   CC   R  D2-0132\2010-07-18-87267\1-12374\be1f9e58-83a8-43b5-a423-7bd45dc8fe8f.dcm
+2256  D2-0212_L   CC   L  D2-0212\2010-07-18-38459\1-42586\b28a843b-808f-46ae-ae2f-2d04aa844b29.dcm
+2257  D2-0212_L  MLO   L  D2-0212\2010-07-18-38459\1-42586\f6a2b08b-5a6f-44f7-8efe-f40a5b04cb34.dcm
+2254  D2-0212_R   CC   R  D2-0212\2010-07-18-38459\1-42586\8970c1d1-6b47-42c1-bded-03c831bc964d.dcm
+2255  D2-0212_R  MLO   R  D2-0212\2010-07-18-38459\1-42586\a3cfd2ef-4431-43ac-b78a-bdbc9df1f0b9.dcm
+3770  D2-0637_L  MLO   L  D2-0637\2011-07-18-86052\1-62326\2c74a89f-d6c8-4256-a65f-c6134f3e6417.dcm
+3771  D2-0637_L   CC   L  D2-0637\2011-07-18-86052\1-62326\333e59b5-3f87-4464-a990-2c6ae853d927.dcm
+3772  D2-0637_R   CC   R  D2-0637\2011-07-18-86052\1-62326\655229fd-2524-4d29-b8da-8def3cc60400.dcm
+3773  D2-0637_R  MLO   R  D2-0637\2011-07-18-86052\1-62326\ddc9c17f-26d8-44f9-af62-b1537635d9be.dcm
+flagged breasts with no image under that side (header may already be corrected, or the other side holds them): ['D1-0252_L', 'D1-0690_L', 'D1-0711_R', 'D2-0153_L', 'D2-0153_R']
+
+written: results\01_audit\tompei\tompei_images_index.csv results\01_audit\tompei\tompei_dicom_report.txt results\01_audit\tompei\tompei_header_dump.txt

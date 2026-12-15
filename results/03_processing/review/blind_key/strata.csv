@@ -1,0 +1,8 @@
+dataset,type,N_population,n_sampled
+cbis,all agree,1667,100
+cbis,final != CSV/header and stage2,277,60
+cbis,final != CSV/header only,692,60
+cbis,final != stage2 only,395,60
+tompei,all agree,1395,100
+tompei,final != CSV/header only,1,1
+tompei,known reversed,16,16

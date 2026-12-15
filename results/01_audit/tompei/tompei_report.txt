@@ -1,0 +1,31 @@
+# command: scripts\01_audit\audit_tompei.py --json-root data\raw\tompei_cmmd\annotations --out results\01_audit\tompei
+# run at 2026-11-28 19:53:17 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+========================================================================
+1. JSON files and schema
+========================================================================
+json files: 1385 | example paths: ['D1-0001_MLO_R_AnnotationFile.json', 'D1-0002_MLO_L_AnnotationFile.json', 'D1-0003_MLO_L_AnnotationFile.json']
+key paths (count of files containing them, first 40):
+   1385  [] (len>0)
+   1385  [].color: str
+   1385  [].cgPoints[] (len>0)
+   1385  []._id: str
+   1385  [].type: str
+   1385  [].label: str
+   1335  [].cgPoints[].x: float
+   1329  [].cgPoints[].y: float
+     56  [].cgPoints[].y: int
+     50  [].cgPoints[].x: int
+
+========================================================================
+2. Polygons ('cgPoints')
+========================================================================
+files with at least one polygon: 1385 of 1385 | polygons: 1773
+polygons per file: {1: 1069, 2: 271, 3: 26, 4: 14, 5: 3, 6: 1, 7: 1}
+vertices per polygon: {'count': 1773.0, 'mean': 113.2, 'std': 77.9, 'min': 5.0, '25%': 60.0, '50%': 96.0, '75%': 146.0, 'max': 537.0}
+area (px^2): {'count': 1773.0, 'mean': 71429.0, 'std': 93230.0, 'min': 399.0, '25%': 19948.0, '50%': 40856.0, '75%': 82113.0, 'max': 958745.0}
+coordinate range: x -8.2 to 1923.4, y 28.0 to 2209.9
+polygons with fewer than 3 vertices or zero area: 0
+patient ids parsed from paths: 1773 of 1773 | unique: 1363
+
+report: results\01_audit\tompei\tompei_report.txt

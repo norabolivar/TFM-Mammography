@@ -1,0 +1,19 @@
+# command: scripts\04_training\finetune_analysis.py --runs-table results\04_training\b3\summary\runs_table.csv --label B3 --out results\04_training\comparison\finetune_b3
+# run at 2026-12-04 18:09:25 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+32 runs with a fine-tuning result (B3)
+
+====================================================================================================
+1. Change in AUC-ROC on the other 90% of the target patients (after fine-tuning minus before)
+====================================================================================================
+  source   arm seeds  before   after   change     95% t interval  exact p  seeds with a gain
+  cbis     A       8   0.590   0.585   -0.005 [-0.051, +0.042]   0.8125          3 of 8
+  cbis     B       8   0.525   0.598   +0.073 [+0.027, +0.119]   0.0234          7 of 8
+  tompei   A       8   0.533   0.592   +0.059 [+0.044, +0.075]   0.0078          8 of 8
+  tompei   B       8   0.544   0.610   +0.066 [+0.053, +0.078]   0.0078          8 of 8
+
+====================================================================================================
+2. Difference of the change between arm B and arm A (same seed)
+====================================================================================================
+  source      B - A     95% t interval  exact p
+  cbis       +0.078 [+0.014, +0.142]   0.0391
+  tompei     +0.006 [-0.015, +0.028]   0.4922

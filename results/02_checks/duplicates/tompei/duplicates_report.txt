@@ -1,0 +1,14 @@
+# command: scripts\02_checks\check_duplicates.py --manifest manifests\tompei\tompei_manifest.csv --dicom-root data\raw\tompei_cmmd\images --out results\02_checks\duplicates\tompei --id-col image_id --patient-col pid --label-col label --query use
+# run at 2026-11-29 14:28:46 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1 | pydicom 3.0.2
+500/1396 images read
+1000/1396 images read
+images 1396 | patients 686
+exact duplicate groups: 0
+mirrored duplicate pairs: 0 | of different patients: 0
+nearest neighbour similarity (different patient), percentiles 50/90/99/100: [0.182, 0.231, 0.299, 0.323]
+25 highest pair similarities: [0.3230000138282776, 0.3190000057220459, 0.3149999976158142, 0.30799999833106995, 0.3059999942779541, 0.3059999942779541, 0.30300000309944153, 0.29899999499320984, 0.29600000381469727, 0.2939999997615814, 0.289000004529953, 0.289000004529953, 0.2879999876022339, 0.2849999964237213, 0.2800000011920929, 0.27799999713897705, 0.27799999713897705, 0.2770000100135803, 0.2750000059604645, 0.27300000190734863, 0.27000001072883606, 0.26899999380111694, 0.26899999380111694, 0.2619999945163727, 0.26100000739097595] -> look for a gap between copies (near 1) and the rest
+near-duplicate pairs (cosine >= 0.9): 0 | different patients across splits: 0
+Empty DataFrame
+Columns: [a, b, pa, pb, sa, sb, cos, mirrored]
+Index: []
+report: results\02_checks\duplicates\tompei\duplicates_report.txt

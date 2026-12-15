@@ -1,0 +1,11 @@
+# Libraries used by the scripts
+numpy
+pandas
+scipy
+scikit-learn
+pydicom
+pillow
+openpyxl        # reads the TOMPEI-CMMD clinical workbook (.xlsx)
+matplotlib      # make_figures.py
+torch           # training only
+torchvision

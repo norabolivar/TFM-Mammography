@@ -1,0 +1,26 @@
+# command: scripts\02_checks\check_pixel_range.py --manifest manifests\cbis\manifest.csv --dicom-root data\raw\cbis_ddsm\dicom --n 100 --out results\02_checks\pixel_range\cbis
+# run at 2026-11-20 00:04:32 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1 | pydicom 3.0.2
+images read: 100
+relative to the stored range (value / (2^bits - 1)):
+       max_rel  p99_rel  p999_rel  p50nz_rel
+count  100.000  100.000   100.000    100.000
+mean     0.989    0.806     0.917      0.433
+std      0.030    0.149     0.116      0.115
+min      0.856    0.447     0.510      0.140
+25%      1.000    0.707     0.869      0.351
+50%      1.000    0.813     0.983      0.431
+75%      1.000    0.926     1.000      0.507
+max      1.000    1.000     1.000      0.710
+
+zero fraction and distinct gray levels:
+       frac_zero   distinct
+count    100.000    100.000
+mean       0.512   3858.010
+std        0.119   4259.183
+min        0.179   2114.000
+25%        0.443   2795.500
+50%        0.521   2969.000
+75%        0.592   2970.500
+max        0.729  24522.000
+
+report: results\02_checks\pixel_range\cbis\pixel_range_report.txt

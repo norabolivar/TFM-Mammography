@@ -1,0 +1,40 @@
+# command: scripts\02_checks\check_size_features.py --manifest manifests\cbis\manifest.csv --out results\02_checks\size_features --drop-bwc-only
+# run at 2026-11-20 00:04:07 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+dropped 380 BWC-only images (3032 -> 2652); malignant fraction now 0.508
+
+========================================================================
+1. Which dimension carries the signal
+========================================================================
+rows: AUC 0.522 (larger = malignant)
+cols: AUC 0.470 (larger = benign)
+aspect: AUC 0.441 (larger = benign)
+distinct heights: 334 | most common: {5491: 224, 5386: 74, 6871: 55, 4720: 42, 4704: 41}
+
+by quintile of cols:
+                      n  malignant  bwc_only
+cols_q                                      
+(1530.999, 2632.0]  541      0.580       0.0
+(2632.0, 2872.0]    521      0.488       0.0
+(2872.0, 3096.0]    539      0.449       0.0
+(3096.0, 3622.4]    520      0.562       0.0
+(3622.4, 5431.0]    531      0.461       0.0
+
+by quintile of rows:
+                      n  malignant  bwc_only
+rows_q                                      
+(3255.999, 4672.0]  548      0.429       0.0
+(4672.0, 4951.0]    514      0.638       0.0
+(4951.0, 5491.0]    750      0.437       0.0
+(5491.0, 5902.4]    309      0.460       0.0
+(5902.4, 7111.0]    531      0.591       0.0
+
+========================================================================
+2. Cross-validated prediction from size
+========================================================================
+development images 2062 (1110 patients) | test images 565 (317 patients)
+size            logistic  CV AUC 0.549 [0.515, 0.580] | test AUC 0.534 [0.463, 0.595]
+size            boosting  CV AUC 0.597 [0.568, 0.626] | test AUC 0.609 [0.552, 0.665]
+size+view+side  logistic  CV AUC 0.546 [0.513, 0.578] | test AUC 0.529 [0.459, 0.588]
+size+view+side  boosting  CV AUC 0.611 [0.579, 0.640] | test AUC 0.603 [0.544, 0.657]
+
+report: results\02_checks\size_features\size_features_report_nobwc.txt

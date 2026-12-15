@@ -1,0 +1,54 @@
+{
+  "args": {
+    "dataset": "tompei",
+    "manifest": "manifests\\tompei\\tompei_manifest.csv",
+    "dicom_root": "data\\raw\\tompei_cmmd\\images",
+    "out": "data\\processed\\tompei",
+    "limit": 0,
+    "sample": false,
+    "ids_file": null,
+    "include": [],
+    "seed": 42,
+    "canvas": "1152x896",
+    "workers": null,
+    "review": false,
+    "overwrite": true
+  },
+  "cfg": {
+    "mask_tries": [
+      [
+        0.08,
+        0.02
+      ],
+      [
+        0.04,
+        0.01
+      ],
+      [
+        0.02,
+        0.005
+      ]
+    ],
+    "coverage_min": 0.6,
+    "coverage_floor": 0.005,
+    "open_iter": 3,
+    "dilate_iter": 2,
+    "edge_strength": 0.2,
+    "margin": 0.02,
+    "clip": [
+      0.5,
+      99.5
+    ],
+    "min_bg_px": 4,
+    "border_level": 0.999,
+    "border_cover": 0.9,
+    "border_max": 0.05
+  },
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "pandas": "3.1.1",
+  "pydicom": "3.0.2",
+  "pillow": "13.0.0",
+  "manifest_sha256": "551c2ee804bcb2cb857e083c998ac8f015682f2004c6046d0aa053a26e01ac8e",
+  "git_commit": ""
+}

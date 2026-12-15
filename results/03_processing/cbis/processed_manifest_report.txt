@@ -1,0 +1,121 @@
+# command: scripts\02_checks\check_processed_manifest.py --manifest results\03_processing\cbis\processed_manifest.csv --out results\03_processing\final\cbis
+# run at 2026-11-19 23:39:31 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+dataset detected: cbis | 3032 images | 61 columns
+
+========================================================================
+1. Integrity
+========================================================================
+rows 3032 | unique ids 3032 | 'error' column present: False (it only exists if an image failed)
+seconds per image: mean 3.46, max 7.7, total 10502
+split x label:
+label                0     1   All
+split
+excluded_overlap    20    15    35
+test_official      374   267   641
+train_clean       1129   932  2061
+val_clean          162   133   295
+All               1685  1347  3032
+bits: {16: 3032} | rescale slope/intercept not identity: 0 | max value above the bit range: 0
+
+========================================================================
+2. Orientation: chest-wall side from the pixels against the CSV/header side
+========================================================================
+pixel estimate (rows) against the CSV/header side (columns):
+side            L     R
+chest_final
+L            1029   440
+R             530  1033
+CSV/header side differs from the pixel estimate: 970 of 3032 (32.0%)
+estimators that differ from the final estimate: edge 5 | centroid 0 | stage 2 673 (22.2%)
+
+mismatch by view:
+         n  mismatches   rate
+view
+CC    1428         426  0.298
+MLO   1604         544  0.339
+
+mismatch by split:
+                     n  mismatches   rate
+split
+excluded_overlap    35           4  0.114
+test_official      641         244  0.381
+train_clean       2061         639  0.310
+val_clean          295          83  0.281
+
+mismatch by side:
+         n  mismatches   rate
+side
+L     1559         530  0.340
+R     1473         440  0.299
+
+mismatch by label:
+          n  mismatches   rate
+label
+0      1685         463  0.275
+1      1347         507  0.376
+
+mismatch by bwc_only:
+             n  mismatches   rate
+bwc_only
+0         2652         966  0.364
+1          380           4  0.011
+
+breasts with exactly two images: 1322 | mismatches per breast (0, 1, 2): {0: 957, 1: 1, 2: 364} (1 = only one of the two views disagrees)
+mismatch rate by number of images of the breast: {1: 0.628, 2: 0.276, 4: 0.0}
+
+breasts with two views whose chest-wall estimates disagree (should be 0): 1 of 1322 | ['P_00631_R']
+
+disagreement types (the sample for the blinded review is taken from these): {'all agree': 1667, 'final != CSV only': 692, 'final != stage2 only': 395, 'final != CSV and stage2': 278}
+
+========================================================================
+3. Mask quality
+========================================================================
+mask_try (0 = first threshold level accepted): {0: 3010, 1: 10, 2: 12} | weak_contact: 6 | low_coverage: 9
+edge_strength: min 0.00 | 1% 0.61 | median 0.95 | below 0.4: 12
+mask_frac: median 0.427, min 0.090 | crop_frac: median 0.680, min 0.145 | crops at or below 20%: 3 | at or above 95%: 181
+coverage (mask over tissue pixels): min 0.38 | 1% 0.65 | 5% 0.76 | median 0.90 | below 0.6: 9 | below 0.7: 59
+bg_level (should be about 0, or the film-fog level): median 0.0000 | 90% 0.000 | 99% 0.000 | max 0.061 | at or above 0.1: 0 (0.0%)
+coverage above 1.5 in 0.0% of the images (a mask cannot cover far more than the tissue pixels: values this high mean the background reference is inflated)
+old reference mask_frac / (1 - frac_zero): below 0.6 in 24 images, below 0.7 in 83
+retried images: 22 | malignant share 0.32 against 0.44 overall | by split {'train_clean': 16, 'test_official': 5, 'val_clean': 1}
+suspect masks (area outside 5-95% of the image): []
+
+========================================================================
+4. Border trimming, padding, scale
+========================================================================
+images with a trimmed strip: 1163 | by side: left 472, right 536, top 41, bottom 452
+trimmed width in pixels: median 18 | 90% 75 | 99% 119 | max 156
+padding fraction: arm A mean 0.238 (max 0.62) | arm B mean 0.412 (max 0.75) | arm B above 0.6: 253
+arm B scale: min 0.16, median 0.24, max 0.48 | upsampled (scale above 1): 0
+background components: median 3 | 90% 7 | max 1184 | 20 or more: 17
+
+========================================================================
+5. Acquisition features recorded for every image (candidates for shortcuts)
+========================================================================
+distinct gray levels:
+               n  mismatch  malignant
+levels_bin
+<2500        106     0.009      0.264
+2500-3000   2765     0.292      0.426
+3000-5000     23     1.000      0.174
+>=5000       138     1.000      1.000
+max value below 90% of the range: 71 | zero fraction: median 0.52 (range 0.00 to 0.88) | saturated fraction above 5%: 1
+
+========================================================================
+Images to look at
+========================================================================
+views of a breast disagree: 2 (2 new)
+suspect mask: 0 (0 new)
+weak contact: 6 (6 new)
+100 or more background components (noisy background): 3 (3 new)
+low coverage: 9 (4 new)
+retried at the lowest level: 12 (3 new)
+lowest edge strength: 6 (0 new)
+tiny crop or mask: 3 (3 new)
+lowest coverage: 6 (0 new)
+random crop of 95% or more: 8 (8 new)
+largest upscaling: 0 (0 new)
+18 of them are priority images (failures first): results\03_processing\final\cbis\review_ids_priority.txt; the reasons are in results\03_processing\final\cbis\review_ids_by_reason.csv
+
+29 images written to results\03_processing\final\cbis\review_ids.txt
+report: results\03_processing\final\cbis\processed_manifest_report.txt

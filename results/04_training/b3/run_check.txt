@@ -1,0 +1,70 @@
+
+set          run              fp32 energy batch  sec
+---          ---              ---- ------ -----  ---
+b0\runs_main cbis2tompei_A_s0       False    16  280
+b0\runs_main cbis2tompei_A_s1       False    16  245
+b0\runs_main cbis2tompei_A_s2       False    16  244
+b0\runs_main cbis2tompei_A_s3       False    16  588
+b0\runs_main cbis2tompei_A_s4       False    16  337
+b0\runs_main cbis2tompei_A_s5       False    16  222
+b0\runs_main cbis2tompei_A_s6       False    16  221
+b0\runs_main cbis2tompei_A_s7       False    16  589
+b0\runs_main cbis2tompei_B_s0       False    16  257
+b0\runs_main cbis2tompei_B_s1       False    16  313
+b0\runs_main cbis2tompei_B_s2       False    16  336
+b0\runs_main cbis2tompei_B_s3       False    16  268
+b0\runs_main cbis2tompei_B_s4       False    16  314
+b0\runs_main cbis2tompei_B_s5       False    16  475
+b0\runs_main cbis2tompei_B_s6       False    16  290
+b0\runs_main cbis2tompei_B_s7       False    16  268
+b0\runs_main tompei2cbis_A_s0       False    16  201
+b0\runs_main tompei2cbis_A_s1       False    16  125
+b0\runs_main tompei2cbis_A_s2       False    16  125
+b0\runs_main tompei2cbis_A_s3       False    16  179
+b0\runs_main tompei2cbis_A_s4       False    16  225
+b0\runs_main tompei2cbis_A_s5       False    16  147
+b0\runs_main tompei2cbis_A_s6       False    16  190
+b0\runs_main tompei2cbis_A_s7       False    16  235
+b0\runs_main tompei2cbis_B_s0       False    16  247
+b0\runs_main tompei2cbis_B_s1       False    16  114
+b0\runs_main tompei2cbis_B_s2       False    16  159
+b0\runs_main tompei2cbis_B_s3       False    16  181
+b0\runs_main tompei2cbis_B_s4       False    16   92
+b0\runs_main tompei2cbis_B_s5       False    16  103
+b0\runs_main tompei2cbis_B_s6       False    16  136
+b0\runs_main tompei2cbis_B_s7       False    16  114
+b3\runs_main cbis2tompei_A_s0 0     False    16  526
+b3\runs_main cbis2tompei_A_s1 0     False    16  444
+b3\runs_main cbis2tompei_A_s2 0     False    16  349
+b3\runs_main cbis2tompei_A_s3 0     False    16  771
+b3\runs_main cbis2tompei_A_s4 0     False    16  628
+b3\runs_main cbis2tompei_A_s5 0     False    16 1008
+b3\runs_main cbis2tompei_A_s6 0     False    16  538
+b3\runs_main cbis2tompei_A_s7 0     False    16  444
+b3\runs_main cbis2tompei_B_s0 30    False    16  480
+b3\runs_main cbis2tompei_B_s1 0     False    16  490
+b3\runs_main cbis2tompei_B_s2 220   False    16  442
+b3\runs_main cbis2tompei_B_s3 0     False    16  675
+b3\runs_main cbis2tompei_B_s4 1     False    16  491
+b3\runs_main cbis2tompei_B_s5 169   False    16  813
+b3\runs_main cbis2tompei_B_s6 4     False    16  534
+b3\runs_main cbis2tompei_B_s7 166   False    16  444
+b3\runs_main tompei2cbis_A_s0 2     False    16  290
+b3\runs_main tompei2cbis_A_s1 0     False    16  355
+b3\runs_main tompei2cbis_A_s2 0     False    16  465
+b3\runs_main tompei2cbis_A_s3 0     False    16  199
+b3\runs_main tompei2cbis_A_s4 0     False    16  576
+b3\runs_main tompei2cbis_A_s5 1     False    16  222
+b3\runs_main tompei2cbis_A_s6 0     False    16  333
+b3\runs_main tompei2cbis_A_s7 0     False    16  400
+b3\runs_main tompei2cbis_B_s0 75    False    16  420
+b3\runs_main tompei2cbis_B_s1 24    False    16  432
+b3\runs_main tompei2cbis_B_s2 33    False    16  232
+b3\runs_main tompei2cbis_B_s3 32    False    16  390
+b3\runs_main tompei2cbis_B_s4 63    False    16  191
+b3\runs_main tompei2cbis_B_s5 31    False    16  255
+b3\runs_main tompei2cbis_B_s6 17    False    16  297
+b3\runs_main tompei2cbis_B_s7 34    False    16  301
+
+
+

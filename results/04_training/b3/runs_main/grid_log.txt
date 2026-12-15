@@ -1,0 +1,103 @@
+# grid started 2026-12-02 23:12:05 | 32 jobs | resolution 576x448 | extra: --arch b3 --batch-size 16
+# grid finished 2026-12-02 23:12:05 | failed: none
+# grid started 2026-12-02 23:12:05 | 32 jobs | resolution 576x448 | extra: --arch b3 --batch-size 16
+# grid started 2026-12-02 23:12:06 | 32 jobs | resolution 576x448 | extra: --arch b3 --batch-size 16
+start cbis2tompei_A_s0 at 23:12:06
+end   cbis2tompei_A_s0 | return code 0 | 988 s
+start cbis2tompei_B_s0 at 23:28:33
+end   cbis2tompei_B_s0 | return code 0 | 939 s
+start tompei2cbis_A_s0 at 23:44:13
+end   tompei2cbis_A_s0 | return code 0 | 394 s
+start tompei2cbis_B_s0 at 23:50:47
+end   tompei2cbis_B_s0 | return code 0 | 524 s
+start cbis2tompei_A_s1 at 23:59:31
+end   cbis2tompei_A_s1 | return code 0 | 508 s
+start cbis2tompei_B_s1 at 00:07:59
+end   cbis2tompei_B_s1 | return code 0 | 555 s
+start tompei2cbis_A_s1 at 00:17:14
+end   tompei2cbis_A_s1 | return code 0 | 459 s
+start tompei2cbis_B_s1 at 00:24:53
+end   tompei2cbis_B_s1 | return code 0 | 535 s
+start cbis2tompei_A_s2 at 00:33:49
+end   cbis2tompei_A_s2 | return code 0 | 413 s
+start cbis2tompei_B_s2 at 00:40:42
+end   cbis2tompei_B_s2 | return code 0 | 553 s
+start tompei2cbis_A_s2 at 00:49:55
+end   tompei2cbis_A_s2 | return code 0 | 571 s
+start tompei2cbis_B_s2 at 00:59:25
+end   tompei2cbis_B_s2 | return code 0 | 337 s
+start cbis2tompei_A_s3 at 01:05:03
+end   cbis2tompei_A_s3 | return code 0 | 836 s
+start cbis2tompei_B_s3 at 01:18:58
+end   cbis2tompei_B_s3 | return code 0 | 740 s
+start tompei2cbis_A_s3 at 01:31:18
+end   tompei2cbis_A_s3 | return code 0 | 304 s
+start tompei2cbis_B_s3 at 01:36:22
+end   tompei2cbis_B_s3 | return code 0 | 495 s
+start cbis2tompei_A_s4 at 01:44:37
+end   cbis2tompei_A_s4 | return code 0 | 692 s
+start cbis2tompei_B_s4 at 01:56:09
+end   cbis2tompei_B_s4 | return code 0 | 556 s
+start tompei2cbis_A_s4 at 02:05:25
+end   tompei2cbis_A_s4 | return code 0 | 682 s
+start tompei2cbis_B_s4 at 02:16:46
+end   tompei2cbis_B_s4 | return code 0 | 300 s
+start cbis2tompei_A_s5 at 02:21:46
+end   cbis2tompei_A_s5 | return code 0 | 1073 s
+start cbis2tompei_B_s5 at 02:39:39
+end   cbis2tompei_B_s5 | return code 0 | 916 s
+start tompei2cbis_A_s5 at 02:54:55
+end   tompei2cbis_A_s5 | return code 0 | 329 s
+start tompei2cbis_B_s5 at 03:00:24
+end   tompei2cbis_B_s5 | return code 0 | 361 s
+start cbis2tompei_A_s6 at 03:06:25
+end   cbis2tompei_A_s6 | return code 0 | 603 s
+start cbis2tompei_B_s6 at 03:16:28
+end   cbis2tompei_B_s6 | return code 0 | 602 s
+start tompei2cbis_A_s6 at 03:26:31
+end   tompei2cbis_A_s6 | return code 0 | 438 s
+start tompei2cbis_B_s6 at 03:33:48
+end   tompei2cbis_B_s6 | return code 0 | 402 s
+start cbis2tompei_A_s7 at 03:40:30
+end   cbis2tompei_A_s7 | return code 0 | 509 s
+start cbis2tompei_B_s7 at 03:48:59
+end   cbis2tompei_B_s7 | return code 0 | 546 s
+start tompei2cbis_A_s7 at 03:58:04
+end   tompei2cbis_A_s7 | return code 0 | 505 s
+start tompei2cbis_B_s7 at 04:06:29
+end   tompei2cbis_B_s7 | return code 0 | 405 s
+# grid finished 2026-12-03 04:13:14 | failed: none
+# grid started 2026-12-03 04:13:14 | 32 jobs | resolution 576x448 | extra: --arch b3 --batch-size 16
+skip  cbis2tompei_A_s0 (finished)
+skip  cbis2tompei_B_s0 (finished)
+skip  tompei2cbis_A_s0 (finished)
+skip  tompei2cbis_B_s0 (finished)
+skip  cbis2tompei_A_s1 (finished)
+skip  cbis2tompei_B_s1 (finished)
+skip  tompei2cbis_A_s1 (finished)
+skip  tompei2cbis_B_s1 (finished)
+skip  cbis2tompei_A_s2 (finished)
+skip  cbis2tompei_B_s2 (finished)
+skip  tompei2cbis_A_s2 (finished)
+skip  tompei2cbis_B_s2 (finished)
+skip  cbis2tompei_A_s3 (finished)
+skip  cbis2tompei_B_s3 (finished)
+skip  tompei2cbis_A_s3 (finished)
+skip  tompei2cbis_B_s3 (finished)
+skip  cbis2tompei_A_s4 (finished)
+skip  cbis2tompei_B_s4 (finished)
+skip  tompei2cbis_A_s4 (finished)
+skip  tompei2cbis_B_s4 (finished)
+skip  cbis2tompei_A_s5 (finished)
+skip  cbis2tompei_B_s5 (finished)
+skip  tompei2cbis_A_s5 (finished)
+skip  tompei2cbis_B_s5 (finished)
+skip  cbis2tompei_A_s6 (finished)
+skip  cbis2tompei_B_s6 (finished)
+skip  tompei2cbis_A_s6 (finished)
+skip  tompei2cbis_B_s6 (finished)
+skip  cbis2tompei_A_s7 (finished)
+skip  cbis2tompei_B_s7 (finished)
+skip  tompei2cbis_A_s7 (finished)
+skip  tompei2cbis_B_s7 (finished)
+# grid finished 2026-12-03 04:13:14 | failed: none

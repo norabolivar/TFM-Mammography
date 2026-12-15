@@ -1,0 +1,64 @@
+# command: scripts\04_training\fp32_relation.py --runs-dir results\04_training\b3\runs_main --out results\04_training\b3\fp32
+# run at 2026-12-08 00:14:09 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+runs read: 32; architectures: b3
+
+One row per condition (source dataset, arm); n = number of seeds
+
+cbis, arm A (n = 8)
+             run  seed  fp32_batches  external_auc
+cbis2tompei_A_s0     0             0        0.6481
+cbis2tompei_A_s1     1             0        0.6294
+cbis2tompei_A_s2     2             0        0.5669
+cbis2tompei_A_s3     3             0        0.6151
+cbis2tompei_A_s4     4             0        0.5874
+cbis2tompei_A_s5     5             0        0.6315
+cbis2tompei_A_s6     6             0        0.5992
+cbis2tompei_A_s7     7             0        0.4635
+  networks with at least one repeated batch: 0 of 8; repeated batches in total: 0
+  Spearman rho = not defined, two-sided p = - (not defined)
+  note: 7 tied values in the number of repeated batches (average ranks)
+
+cbis, arm B (n = 8)
+             run  seed  fp32_batches  external_auc
+cbis2tompei_B_s0     0            30        0.5317
+cbis2tompei_B_s1     1             0        0.5365
+cbis2tompei_B_s2     2           220        0.4814
+cbis2tompei_B_s3     3             0        0.6553
+cbis2tompei_B_s4     4             1        0.4727
+cbis2tompei_B_s5     5           169        0.5404
+cbis2tompei_B_s6     6             4        0.4889
+cbis2tompei_B_s7     7           166        0.5070
+  networks with at least one repeated batch: 6 of 8; repeated batches in total: 590
+  Spearman rho = -0.287, two-sided p = 0.484 (exact, 40320 permutations)
+  note: 1 tied values in the number of repeated batches (average ranks)
+
+tompei, arm A (n = 8)
+             run  seed  fp32_batches  external_auc
+tompei2cbis_A_s0     0             2        0.5307
+tompei2cbis_A_s1     1             0        0.5729
+tompei2cbis_A_s2     2             0        0.5213
+tompei2cbis_A_s3     3             0        0.5178
+tompei2cbis_A_s4     4             0        0.5421
+tompei2cbis_A_s5     5             1        0.5161
+tompei2cbis_A_s6     6             0        0.5278
+tompei2cbis_A_s7     7             0        0.5253
+  networks with at least one repeated batch: 2 of 8; repeated batches in total: 3
+  Spearman rho = -0.171, two-sided p = 0.714 (exact, 40320 permutations)
+  note: 5 tied values in the number of repeated batches (average ranks)
+
+tompei, arm B (n = 8)
+             run  seed  fp32_batches  external_auc
+tompei2cbis_B_s0     0            75        0.5634
+tompei2cbis_B_s1     1            24        0.5260
+tompei2cbis_B_s2     2            33        0.5441
+tompei2cbis_B_s3     3            32        0.5124
+tompei2cbis_B_s4     4            63        0.5637
+tompei2cbis_B_s5     5            31        0.5627
+tompei2cbis_B_s6     6            17        0.5439
+tompei2cbis_B_s7     7            34        0.5429
+  networks with at least one repeated batch: 8 of 8; repeated batches in total: 309
+  Spearman rho = 0.548, two-sided p = 0.171 (exact, 40320 permutations)
+
+reading: rho is +1 if the networks with more repeated batches always have the higher external AUC-ROC, -1 if the lower, and about 0 if the two orders are unrelated.
+With n = 8 only large correlations can be told from zero (|rho| of about 0.74 or more at p < 0.05).

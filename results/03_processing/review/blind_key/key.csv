@@ -1,0 +1,398 @@
+code,dataset,id,type,side,chest_final,chest_stage2,header_chest,split
+R0001,cbis,P_01845_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,test_official
+R0002,cbis,P_00080_RIGHT_CC,final != stage2 only,R,R,L,,train_clean
+R0003,cbis,P_01304_RIGHT_MLO,final != stage2 only,R,R,L,,train_clean
+R0004,cbis,P_00876_LEFT_CC,all agree,L,L,L,,test_official
+R0005,cbis,P_00812_LEFT_MLO,all agree,L,L,L,,train_clean
+R0006,tompei,0ebf29fe-cbb9-44f1-b3d2-2e009250fbe3,all agree,R,R,R,R,val
+R0007,cbis,P_00439_RIGHT_CC,all agree,R,R,R,,train_clean
+R0008,cbis,P_00831_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0009,cbis,P_00105_LEFT_MLO,final != CSV/header and stage2,L,R,L,,val_clean
+R0010,tompei,d41681f4-a084-4724-ae86-096fa30b186d,all agree,R,R,R,R,train
+R0011,cbis,P_00401_LEFT_CC,all agree,L,L,L,,val_clean
+R0012,tompei,eaabdd67-87d2-47fc-8f98-da0b329fa680,known reversed,L,L,L,L,excluded_cmmd2
+R0013,cbis,P_00846_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0014,cbis,P_00539_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0015,tompei,edeee89e-ed22-44ab-8dcc-f4bfeb4544ea,all agree,L,L,L,L,train
+R0016,cbis,P_00837_RIGHT_CC,final != CSV/header only,R,L,L,,test_official
+R0017,cbis,P_01406_LEFT_MLO,all agree,L,L,L,,train_clean
+R0018,cbis,P_02419_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0019,tompei,263f17ad-bd27-43d8-9a0b-9bc1e02878ab,all agree,L,L,L,L,train
+R0020,cbis,P_00609_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0021,cbis,P_00623_LEFT_CC,all agree,L,L,L,,test_official
+R0022,cbis,P_00452_LEFT_MLO,final != stage2 only,L,L,R,,val_clean
+R0023,tompei,d62c9676-68d7-4752-9113-c5e621b2dc99,all agree,R,R,R,R,test
+R0024,cbis,P_01134_RIGHT_MLO,all agree,R,R,R,,val_clean
+R0025,cbis,P_01689_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0026,tompei,b743c30f-01be-4d4d-b963-1eb4e2543636,all agree,L,L,L,L,test
+R0027,cbis,P_00906_LEFT_CC,all agree,L,L,L,,test_official
+R0028,cbis,P_00778_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0029,cbis,P_02508_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0030,tompei,ca507f18-4c5d-4a8a-afae-9ddafc0b5784,all agree,L,L,L,L,test
+R0031,cbis,P_01946_RIGHT_CC,all agree,R,R,R,,train_clean
+R0032,tompei,68286828-f6f7-4c72-bcf5-a1eae289dcba,all agree,L,L,L,L,train
+R0033,tompei,0c98cea8-b842-42c3-811d-4068b13e7612,all agree,L,L,L,L,train
+R0034,cbis,P_00090_LEFT_CC,all agree,L,L,L,,train_clean
+R0035,cbis,P_01885_LEFT_CC,all agree,L,L,L,,train_clean
+R0036,tompei,5ad5c4d1-ff66-437a-9d38-fe85513d5f50,all agree,R,R,R,R,train
+R0037,cbis,P_00592_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0038,cbis,P_00232_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0039,tompei,8ecaabfa-7f5b-42fe-ac92-956f14a3cc73,all agree,L,L,L,L,val
+R0040,cbis,P_01045_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,val_clean
+R0041,cbis,P_02437_LEFT_MLO,all agree,L,L,L,,train_clean
+R0042,tompei,ef70c222-df18-44a4-ae8c-d39159c3751f,all agree,R,R,R,R,train
+R0043,cbis,P_01712_RIGHT_CC,all agree,R,R,R,,train_clean
+R0044,tompei,a08fab1b-431b-44fe-ab04-90952107673c,known reversed,R,R,R,R,excluded_cmmd2
+R0045,cbis,P_01723_RIGHT_CC,final != CSV/header and stage2,R,L,R,,train_clean
+R0046,cbis,P_01868_LEFT_MLO,all agree,L,L,L,,test_official
+R0047,cbis,P_02522_RIGHT_CC,all agree,R,R,R,,train_clean
+R0048,cbis,P_00902_LEFT_MLO,all agree,L,L,L,,train_clean
+R0049,tompei,2bb0ac58-64aa-4817-8dad-7597f1aba5ed,all agree,L,L,L,L,test
+R0050,cbis,P_01131_LEFT_CC,all agree,L,L,L,,train_clean
+R0051,cbis,P_00106_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0052,cbis,P_00765_RIGHT_CC,all agree,R,R,R,,train_clean
+R0053,cbis,P_00353_LEFT_CC,final != stage2 only,L,L,R,,test_official
+R0054,cbis,P_00963_LEFT_MLO,all agree,L,L,L,,train_clean
+R0055,cbis,P_00287_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0056,tompei,82fa36db-6c3c-42ae-9525-0a53bd0a5612,all agree,L,L,L,L,train
+R0057,cbis,P_01501_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0058,cbis,P_01504_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0059,cbis,P_00498_LEFT_CC,final != CSV/header only,L,R,R,,test_official
+R0060,cbis,P_00209_LEFT_MLO,final != CSV/header and stage2,L,R,L,,test_official
+R0061,cbis,P_01822_LEFT_CC,all agree,L,L,L,,train_clean
+R0062,cbis,P_00680_LEFT_MLO,all agree,L,L,L,,train_clean
+R0063,tompei,b14034c9-e839-46b0-a51b-07124bdb4357,known reversed,L,L,L,L,excluded_cmmd2
+R0064,cbis,P_01323_LEFT_MLO,final != CSV/header and stage2,L,R,L,,test_official
+R0065,cbis,P_00231_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0066,cbis,P_01370_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0067,tompei,d0baaf72-0ec2-4b80-9547-829fa6ea081c,all agree,L,L,L,L,train
+R0068,tompei,f6a2b08b-5a6f-44f7-8efe-f40a5b04cb34,known reversed,L,L,L,L,excluded_cmmd2
+R0069,cbis,P_01661_LEFT_MLO,final != CSV/header only,L,R,R,,test_official
+R0070,cbis,P_00289_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0071,cbis,P_00194_RIGHT_CC,all agree,R,R,R,,test_official
+R0072,cbis,P_01221_LEFT_MLO,all agree,L,L,L,,train_clean
+R0073,tompei,f9706296-5d35-406f-a160-f6fdd8ad7585,known reversed,R,R,R,R,excluded_cmmd2
+R0074,tompei,a1473160-eda7-4a49-938c-fa8b02ebb6ff,all agree,L,L,L,L,train
+R0075,cbis,P_01151_RIGHT_MLO,final != stage2 only,R,R,L,,train_clean
+R0076,tompei,78c21649-ea5f-4bb7-92e8-c184816553dc,all agree,R,R,R,R,train
+R0077,tompei,098960a2-d1e5-4910-8945-9a668c55474f,all agree,R,R,R,R,test
+R0078,cbis,P_00147_RIGHT_CC,final != CSV/header and stage2,R,L,R,,test_official
+R0079,cbis,P_00857_RIGHT_MLO,all agree,R,R,R,,test_official
+R0080,cbis,P_00063_RIGHT_CC,all agree,R,R,R,,train_clean
+R0081,cbis,P_01651_RIGHT_MLO,final != stage2 only,R,R,L,,test_official
+R0082,cbis,P_00644_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0083,cbis,P_01255_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0084,cbis,P_00795_LEFT_CC,all agree,L,L,L,,test_official
+R0085,cbis,P_00471_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0086,cbis,P_00929_LEFT_MLO,all agree,L,L,L,,val_clean
+R0087,tompei,2c74a89f-d6c8-4256-a65f-c6134f3e6417,known reversed,L,L,L,L,excluded_cmmd2
+R0088,cbis,P_01861_LEFT_MLO,final != CSV/header and stage2,L,R,L,,test_official
+R0089,tompei,d1fd2e93-118d-4cfa-b87f-eb9cc658934c,all agree,R,R,R,R,test
+R0090,cbis,P_00678_LEFT_MLO,final != CSV/header only,L,R,R,,excluded_overlap
+R0091,cbis,P_01272_LEFT_MLO,final != CSV/header and stage2,L,R,L,,test_official
+R0092,cbis,P_00703_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0093,cbis,P_00098_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0094,tompei,6b08a087-e2d4-4fc1-8ffb-107217c1bfab,all agree,L,L,L,L,train
+R0095,tompei,a8a43969-7a1d-4fe1-ac70-69e585fa2226,all agree,L,L,L,L,train
+R0096,cbis,P_02409_RIGHT_MLO,final != stage2 only,R,R,L,,train_clean
+R0097,tompei,55e1a5d4-5899-49af-9696-15a0ba385da4,all agree,L,L,L,L,test
+R0098,cbis,P_00779_LEFT_CC,all agree,L,L,L,,train_clean
+R0099,tompei,8850b9b5-d937-4f3a-b944-6e828d4c8617,all agree,L,L,L,L,val
+R0100,cbis,P_01709_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,val_clean
+R0101,cbis,P_00707_RIGHT_MLO,all agree,R,R,R,,test_official
+R0102,cbis,P_01570_RIGHT_CC,all agree,R,R,R,,val_clean
+R0103,tompei,5e2edae6-1b5b-475a-afb9-a8b331c38b29,all agree,L,L,L,L,train
+R0104,cbis,P_00095_LEFT_CC,all agree,L,L,L,,train_clean
+R0105,cbis,P_01384_LEFT_MLO,all agree,L,L,L,,train_clean
+R0106,cbis,P_00375_RIGHT_MLO,final != stage2 only,R,R,L,,test_official
+R0107,tompei,7ff2a9d0-1497-4266-86b7-6021153257a6,all agree,L,L,L,L,train
+R0108,tompei,4dc690de-8e41-43d2-b84c-3ad1c0e1a1a7,all agree,R,R,R,R,train
+R0109,cbis,P_00474_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0110,cbis,P_00979_LEFT_CC,final != CSV/header only,L,R,R,,test_official
+R0111,tompei,109c9d94-044e-4be5-b954-2f403ac573f4,all agree,L,L,L,L,train
+R0112,tompei,e23d859b-10a1-4ea0-87ce-be77533ec32d,known reversed,L,L,L,L,excluded_cmmd2
+R0113,tompei,07b207ea-01c3-4717-b82d-ad2acdb31a15,all agree,R,R,R,R,train
+R0114,cbis,P_01475_LEFT_CC,all agree,L,L,L,,train_clean
+R0115,cbis,P_01629_LEFT_CC,all agree,L,L,L,,train_clean
+R0116,tompei,6cfd9c20-2418-4642-8e2c-e0eadefef243,all agree,R,R,R,R,train
+R0117,tompei,cf641913-783c-43f3-8057-cca20d2431bb,all agree,R,R,R,R,test
+R0118,cbis,P_01830_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0119,tompei,a87858e9-2af2-45de-b798-d9eb448fd4d9,all agree,R,R,R,R,train
+R0120,cbis,P_00956_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0121,cbis,P_00260_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0122,cbis,P_00977_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0123,cbis,P_00239_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0124,cbis,P_00514_LEFT_MLO,final != CSV/header and stage2,L,R,L,,test_official
+R0125,tompei,655229fd-2524-4d29-b8da-8def3cc60400,known reversed,R,R,R,R,excluded_cmmd2
+R0126,tompei,de5be88f-95be-4486-990e-75b04c675d74,all agree,R,R,R,R,train
+R0127,cbis,P_01745_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0128,tompei,3a66e8ae-2b6f-4df9-8125-d49b31ef3f70,all agree,R,R,R,R,train
+R0129,tompei,cd21824a-ba07-40f4-b81b-88a5af13bcc1,all agree,L,L,L,L,train
+R0130,cbis,P_00074_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0131,cbis,P_01362_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0132,cbis,P_01690_LEFT_CC,final != stage2 only,L,L,R,,test_official
+R0133,cbis,P_01173_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0134,cbis,P_01575_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0135,tompei,25420c9c-1897-45e4-a195-b39a5b17555f,all agree,L,L,L,L,train
+R0136,tompei,de9cf142-cc3d-4d09-b2c6-81d903a34259,all agree,L,L,L,L,val
+R0137,cbis,P_01172_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0138,cbis,P_01730_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0139,tompei,e704fcf5-5303-4180-8654-c8fb3cee9591,all agree,R,R,R,R,val
+R0140,cbis,P_00384_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0141,cbis,P_00404_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0142,tompei,e6e789fe-e0c2-4fa4-ba29-832f484251dc,all agree,L,L,L,L,train
+R0143,cbis,P_00182_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0144,cbis,P_00313_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0145,cbis,P_01056_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0146,cbis,P_00669_RIGHT_CC,all agree,R,R,R,,train_clean
+R0147,cbis,P_01348_LEFT_MLO,final != CSV/header and stage2,L,R,L,,test_official
+R0148,cbis,P_00608_LEFT_MLO,final != CSV/header only,L,R,R,,test_official
+R0149,cbis,P_01361_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0150,cbis,P_01160_LEFT_MLO,all agree,L,L,L,,train_clean
+R0151,tompei,568fb161-53f4-46a1-b786-218443c4155e,all agree,L,L,L,L,train
+R0152,tompei,3a00a3fa-accc-4ee7-81b8-c4cfba17cc4a,all agree,L,L,L,L,train
+R0153,cbis,P_00572_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0154,cbis,P_00601_LEFT_CC,all agree,L,L,L,,test_official
+R0155,cbis,P_00479_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0156,cbis,P_00939_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0157,cbis,P_00156_RIGHT_MLO,all agree,R,R,R,,test_official
+R0158,cbis,P_01553_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0159,cbis,P_01628_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0160,tompei,93dd0efd-e3b3-4bf7-a76e-a890f7baec2f,all agree,R,R,R,R,train
+R0161,cbis,P_00815_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0162,tompei,f1cfae55-df4e-4859-8103-8306c85dc4e4,all agree,R,R,R,R,test
+R0163,cbis,P_01716_RIGHT_MLO,final != CSV/header only,R,L,L,,test_official
+R0164,cbis,P_00753_LEFT_CC,all agree,L,L,L,,test_official
+R0165,tompei,b28a843b-808f-46ae-ae2f-2d04aa844b29,known reversed,L,L,L,L,excluded_cmmd2
+R0166,cbis,P_00980_LEFT_CC,final != CSV/header only,L,R,R,,test_official
+R0167,cbis,P_00500_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,test_official
+R0168,cbis,P_01009_RIGHT_CC,final != stage2 only,R,R,L,,train_clean
+R0169,cbis,P_01608_RIGHT_CC,all agree,R,R,R,,train_clean
+R0170,cbis,P_01792_RIGHT_CC,all agree,R,R,R,,val_clean
+R0171,cbis,P_01119_LEFT_CC,final != CSV/header and stage2,L,R,L,,test_official
+R0172,cbis,P_00344_LEFT_MLO,all agree,L,L,L,,test_official
+R0173,cbis,P_00162_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0174,tompei,18c8b2ae-fc73-4ca1-87a1-8bd4c0328697,all agree,L,L,L,L,train
+R0175,cbis,P_01876_LEFT_CC,all agree,L,L,L,,train_clean
+R0176,cbis,P_01057_RIGHT_CC,final != stage2 only,R,R,L,,train_clean
+R0177,cbis,P_01410_LEFT_CC,all agree,L,L,L,,train_clean
+R0178,cbis,P_01392_LEFT_MLO,all agree,L,L,L,,train_clean
+R0179,cbis,P_01390_RIGHT_MLO,all agree,R,R,R,,test_official
+R0180,cbis,P_00846_LEFT_CC,final != CSV/header and stage2,L,R,L,,train_clean
+R0181,cbis,P_01226_LEFT_MLO,final != CSV/header and stage2,L,R,L,,val_clean
+R0182,cbis,P_01253_RIGHT_MLO,all agree,R,R,R,,test_official
+R0183,cbis,P_00229_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0184,cbis,P_00269_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0185,tompei,7c2b92f0-95ca-433a-ab09-b827db6771db,all agree,L,L,L,L,val
+R0186,tompei,17be044f-a7ca-415a-953c-495847e319f8,all agree,R,R,R,R,val
+R0187,cbis,P_00391_LEFT_CC,final != CSV/header only,L,R,R,,test_official
+R0188,cbis,P_01366_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0189,cbis,P_00118_RIGHT_CC,final != CSV/header and stage2,R,L,R,,test_official
+R0190,cbis,P_01625_RIGHT_CC,final != stage2 only,R,R,L,,train_clean
+R0191,cbis,P_00038_RIGHT_MLO,all agree,R,R,R,,test_official
+R0192,tompei,2ac83930-b413-4aac-b27b-be0f0a46d0ee,all agree,L,L,L,L,train
+R0193,cbis,P_01040_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0194,tompei,b88ec1cf-73f2-4c27-94f6-3f22d6c69a73,all agree,R,R,R,R,test
+R0195,cbis,P_00709_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0196,tompei,31556548-e40f-4e95-9864-9c16ab0235da,all agree,R,R,R,R,test
+R0197,tompei,aa248359-5099-4580-8d10-5d127bb3b0d6,all agree,L,L,L,L,test
+R0198,cbis,P_01173_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0199,tompei,66f6c719-3849-4783-aeb1-ef8628d9f58d,all agree,R,R,R,R,val
+R0200,tompei,2e07e2fa-b266-4b01-a4cc-dfb373568008,all agree,L,L,L,L,train
+R0201,cbis,P_00230_RIGHT_CC,final != CSV/header only,R,L,L,,test_official
+R0202,tompei,597d918c-1d2e-46ac-8d33-70e685488cc0,all agree,L,L,L,L,train
+R0203,cbis,P_00806_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0204,cbis,P_00027_RIGHT_CC,all agree,R,R,R,,train_clean
+R0205,cbis,P_01452_RIGHT_CC,all agree,R,R,R,,train_clean
+R0206,cbis,P_00467_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0207,cbis,P_00954_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0208,cbis,P_01339_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0209,cbis,P_01510_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,test_official
+R0210,cbis,P_01484_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0211,tompei,e3a01aea-7022-42d6-ad30-1f27fe231ead,all agree,L,L,L,L,train
+R0212,cbis,P_00332_RIGHT_MLO,final != stage2 only,R,R,L,,train_clean
+R0213,cbis,P_00369_LEFT_CC,final != CSV/header and stage2,L,R,L,,test_official
+R0214,tompei,f6556ced-71e7-4f04-b063-c4db3377a984,all agree,R,R,R,R,train
+R0215,cbis,P_00522_RIGHT_CC,final != stage2 only,R,R,L,,train_clean
+R0216,tompei,48a946c2-4dca-4a75-b246-d7a2c28eaf5a,known reversed,L,L,L,L,excluded_cmmd2
+R0217,tompei,e32c422f-6cd1-4065-9aa0-e3982a613db2,all agree,R,R,R,R,train
+R0218,tompei,93909c46-3971-4c68-9ef2-96ddc916017b,known reversed,R,R,R,R,excluded_cmmd2
+R0219,cbis,P_00919_RIGHT_CC,final != CSV/header only,R,L,L,,test_official
+R0220,cbis,P_01462_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0221,cbis,P_01524_LEFT_CC,final != CSV/header and stage2,L,R,L,,val_clean
+R0222,cbis,P_01101_LEFT_CC,final != CSV/header and stage2,L,R,L,,test_official
+R0223,cbis,P_00366_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0224,cbis,P_01818_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0225,tompei,8970c1d1-6b47-42c1-bded-03c831bc964d,known reversed,R,R,R,R,excluded_cmmd2
+R0226,cbis,P_00523_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0227,cbis,P_01736_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0228,cbis,P_00789_LEFT_MLO,final != CSV/header and stage2,L,R,L,,test_official
+R0229,cbis,P_00976_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0230,cbis,P_01233_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0231,cbis,P_00136_LEFT_CC,all agree,L,L,L,,train_clean
+R0232,cbis,P_00289_LEFT_CC,final != CSV/header and stage2,L,R,L,,train_clean
+R0233,tompei,9096b9e0-48e8-44e7-ac96-4612635ef31d,all agree,L,L,L,L,test
+R0234,cbis,P_02434_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0235,tompei,14e497dd-0f45-4c2f-84dc-6aaaa7201abf,all agree,L,L,L,L,test
+R0236,cbis,P_00418_RIGHT_MLO,final != stage2 only,R,R,L,,val_clean
+R0237,tompei,a2615235-b3f9-4443-b2e3-7e965986bb06,all agree,R,R,R,R,val
+R0238,tompei,aa9ed675-c09a-4a3c-93a0-a8a6fe2f9aff,all agree,L,L,L,L,train
+R0239,cbis,P_00270_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0240,cbis,P_00453_LEFT_CC,all agree,L,L,L,,train_clean
+R0241,tompei,8962c896-cb64-4ada-8ec1-b301965e1b47,all agree,L,L,L,L,train
+R0242,cbis,P_01848_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0243,cbis,P_00639_RIGHT_MLO,all agree,R,R,R,,excluded_overlap
+R0244,tompei,fd3388fe-0614-4dbb-9fd3-d9775898c7db,all agree,L,L,L,L,test
+R0245,cbis,P_01375_LEFT_CC,final != CSV/header and stage2,L,R,L,,train_clean
+R0246,cbis,P_00353_LEFT_MLO,final != stage2 only,L,L,R,,test_official
+R0247,tompei,6eda2111-94bc-40e4-9dbb-723b96675f34,all agree,R,R,R,R,train
+R0248,cbis,P_01126_LEFT_CC,final != CSV/header and stage2,L,R,L,,train_clean
+R0249,cbis,P_00570_LEFT_MLO,final != stage2 only,L,L,R,,test_official
+R0250,cbis,P_01705_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0251,tompei,c45c5d1e-d601-4c28-aa80-bbe86bbb4079,all agree,L,L,L,L,train
+R0252,cbis,P_01629_LEFT_MLO,all agree,L,L,L,,train_clean
+R0253,tompei,026e9433-b94b-4867-8f0c-d698cd2b7604,all agree,L,L,L,L,train
+R0254,cbis,P_00038_LEFT_MLO,all agree,L,L,L,,test_official
+R0255,tompei,1b45a086-72fb-4ab1-b182-5bc0a050fa46,all agree,R,R,R,R,train
+R0256,cbis,P_01574_RIGHT_CC,all agree,R,R,R,,train_clean
+R0257,cbis,P_00703_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0258,cbis,P_00729_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0259,cbis,P_00530_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0260,cbis,P_00926_LEFT_MLO,all agree,L,L,L,,val_clean
+R0261,cbis,P_00882_RIGHT_CC,all agree,R,R,R,,test_official
+R0262,cbis,P_00704_LEFT_CC,all agree,L,L,L,,train_clean
+R0263,cbis,P_00899_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0264,cbis,P_00397_LEFT_CC,final != CSV/header and stage2,L,R,L,,test_official
+R0265,tompei,23303017-a5db-4aca-937c-a64f266b6e99,all agree,R,R,R,R,train
+R0266,tompei,4c8e9db3-24b2-44a4-a2a9-82068661920a,all agree,L,L,L,L,train
+R0267,cbis,P_02154_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0268,cbis,P_00351_LEFT_MLO,all agree,L,L,L,,train_clean
+R0269,cbis,P_01436_RIGHT_CC,all agree,R,R,R,,train_clean
+R0270,cbis,P_00056_LEFT_MLO,final != stage2 only,L,L,R,,test_official
+R0271,tompei,fc8f4586-1da7-4027-a0c6-a9ef5d5eb2b7,all agree,L,L,L,L,val
+R0272,tompei,d362b343-0e8a-4588-baaf-71a7773af8b8,all agree,R,R,R,R,train
+R0273,cbis,P_01749_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0274,cbis,P_01156_RIGHT_MLO,all agree,R,R,R,,val_clean
+R0275,tompei,d7ee9fe7-0522-4097-8de0-8ed36d9f000c,all agree,L,L,L,L,val
+R0276,cbis,P_01778_RIGHT_CC,final != CSV/header only,R,L,L,,test_official
+R0277,cbis,P_00412_RIGHT_CC,final != stage2 only,R,R,L,,train_clean
+R0278,tompei,d28cb93f-fb7e-4fc7-b18a-58e29b9ca9fb,all agree,L,L,L,L,train
+R0279,cbis,P_02316_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0280,cbis,P_00562_LEFT_CC,final != stage2 only,L,L,R,,test_official
+R0281,tompei,5027df5a-3bc5-4a52-bed6-7aefa2fce661,all agree,L,L,L,L,train
+R0282,cbis,P_00179_LEFT_MLO,final != CSV/header and stage2,L,R,L,,val_clean
+R0283,cbis,P_00173_RIGHT_CC,final != stage2 only,R,R,L,,test_official
+R0284,tompei,40655146-e032-4401-a0c3-47d7a43a9fa6,all agree,R,R,R,R,val
+R0285,cbis,P_00019_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0286,cbis,P_00474_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0287,cbis,P_02409_RIGHT_CC,all agree,R,R,R,,train_clean
+R0288,cbis,P_01829_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0289,cbis,P_01349_LEFT_MLO,all agree,L,L,L,,train_clean
+R0290,cbis,P_00529_RIGHT_CC,all agree,R,R,R,,train_clean
+R0291,cbis,P_01753_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0292,cbis,P_01456_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0293,cbis,P_00729_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0294,tompei,8ba3890b-cc02-4f40-96c9-85c622ccfbc1,all agree,L,L,L,L,test
+R0295,cbis,P_00343_LEFT_MLO,all agree,L,L,L,,test_official
+R0296,tompei,be47fb02-3d50-409e-9c76-48ab058b1baa,all agree,R,R,R,R,train
+R0297,cbis,P_00046_RIGHT_MLO,final != stage2 only,R,R,L,,train_clean
+R0298,cbis,P_00322_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0299,tompei,dc3cc146-7e00-4fe0-99cf-3d207764dab3,all agree,L,L,L,L,val
+R0300,cbis,P_00754_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0301,tompei,43018fda-bbb8-4119-95e7-7f23e35b2822,all agree,R,R,R,R,train
+R0302,cbis,P_00043_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0303,cbis,P_01671_LEFT_MLO,all agree,L,L,L,,train_clean
+R0304,cbis,P_00444_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0305,cbis,P_00074_RIGHT_CC,final != CSV/header and stage2,R,L,R,,train_clean
+R0306,cbis,P_00452_RIGHT_CC,all agree,R,R,R,,val_clean
+R0307,cbis,P_01666_RIGHT_CC,all agree,R,R,R,,test_official
+R0308,tompei,d11556a2-0224-4535-8529-a0db4d8f25c6,all agree,R,R,R,R,train
+R0309,cbis,P_00684_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0310,cbis,P_01723_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0311,cbis,P_00738_RIGHT_CC,all agree,R,R,R,,test_official
+R0312,tompei,41c9eb82-04b6-49bc-8af3-250861e0c49c,all agree,L,L,L,L,train
+R0313,tompei,f01c6558-2575-4bd8-9272-3646f2ffceda,all agree,L,L,L,L,train
+R0314,cbis,P_01512_LEFT_CC,final != CSV/header only,L,R,R,,test_official
+R0315,cbis,P_00098_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0316,tompei,f918f40b-c81a-4dc2-a6c9-759c1dca61f3,all agree,R,R,R,R,val
+R0317,cbis,P_00506_RIGHT_CC,final != stage2 only,R,R,L,,train_clean
+R0318,cbis,P_01459_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0319,cbis,P_01360_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0320,tompei,a9ebf63f-e48b-4600-96cf-4789ddcea327,all agree,R,R,R,R,val
+R0321,tompei,dfe409d3-97e6-4b60-9de5-c840c8ebc3b0,all agree,L,L,L,L,train
+R0322,cbis,P_02226_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0323,tompei,be1f9e58-83a8-43b5-a423-7bd45dc8fe8f,known reversed,R,R,R,R,excluded_cmmd2
+R0324,tompei,cf62c65f-6163-4348-bdc4-bb5af09fc681,all agree,L,L,L,L,val
+R0325,tompei,abaa877c-2501-40e6-91b2-eaf81bb86a31,all agree,R,R,R,R,train
+R0326,cbis,P_00924_LEFT_MLO,final != stage2 only,L,L,R,,excluded_overlap
+R0327,cbis,P_00220_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0328,cbis,P_01796_LEFT_CC,final != CSV/header only,L,R,R,,test_official
+R0329,cbis,P_00438_LEFT_MLO,all agree,L,L,L,,train_clean
+R0330,cbis,P_01548_LEFT_MLO,final != CSV/header only,L,R,R,,val_clean
+R0331,cbis,P_00378_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0332,tompei,f759ffda-5af0-4d11-ae02-f754158372f4,all agree,R,R,R,R,train
+R0333,cbis,P_00091_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0334,cbis,P_01549_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0335,cbis,P_00540_LEFT_MLO,all agree,L,L,L,,train_clean
+R0336,cbis,P_01183_LEFT_CC,all agree,L,L,L,,test_official
+R0337,cbis,P_01250_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0338,cbis,P_00639_RIGHT_CC,all agree,R,R,R,,excluded_overlap
+R0339,cbis,P_01605_LEFT_MLO,final != CSV/header only,L,R,R,,excluded_overlap
+R0340,cbis,P_00515_LEFT_CC,all agree,L,L,L,,val_clean
+R0341,cbis,P_00571_RIGHT_CC,final != stage2 only,R,R,L,,val_clean
+R0342,cbis,P_00766_LEFT_MLO,all agree,L,L,L,,test_official
+R0343,tompei,726e85cc-1ba9-4366-a46c-490ae825fb96,all agree,L,L,L,L,val
+R0344,cbis,P_01406_RIGHT_CC,all agree,R,R,R,,train_clean
+R0345,cbis,P_00673_RIGHT_MLO,final != stage2 only,R,R,L,,train_clean
+R0346,cbis,P_02442_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0347,cbis,P_00298_LEFT_CC,all agree,L,L,L,,train_clean
+R0348,tompei,ba6a987e-9b12-46ea-ab50-00791dca5366,all agree,L,L,L,L,train
+R0349,cbis,P_01635_LEFT_MLO,all agree,L,L,L,,excluded_overlap
+R0350,cbis,P_02275_LEFT_CC,final != stage2 only,L,L,R,,test_official
+R0351,cbis,P_01060_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0352,tompei,8164d79d-2592-41a6-bc61-039669df6883,all agree,R,R,R,R,train
+R0353,tompei,a3cfd2ef-4431-43ac-b78a-bdbc9df1f0b9,known reversed,R,R,R,R,excluded_cmmd2
+R0354,cbis,P_01445_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0355,tompei,fe659200-1c9a-4078-a7c8-a81ab899d599,all agree,L,L,L,L,train
+R0356,tompei,07fa17b8-1416-429e-a498-4af57a616333,final != CSV/header only,R,L,L,R,train
+R0357,tompei,67d681c8-04f4-4a25-aa3e-3841b86c17e9,all agree,L,L,L,L,val
+R0358,cbis,P_00008_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0359,cbis,P_00426_RIGHT_CC,all agree,R,R,R,,train_clean
+R0360,cbis,P_01097_LEFT_CC,all agree,L,L,L,,train_clean
+R0361,cbis,P_01086_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0362,cbis,P_01206_RIGHT_MLO,final != CSV/header only,R,L,L,,train_clean
+R0363,tompei,333e59b5-3f87-4464-a990-2c6ae853d927,known reversed,L,L,L,L,excluded_cmmd2
+R0364,cbis,P_00179_LEFT_CC,final != CSV/header only,L,R,R,,val_clean
+R0365,cbis,P_00754_LEFT_CC,final != CSV/header only,L,R,R,,train_clean
+R0366,cbis,P_00038_LEFT_CC,all agree,L,L,L,,test_official
+R0367,cbis,P_01250_LEFT_MLO,all agree,L,L,L,,train_clean
+R0368,tompei,8a935230-1c9f-4c87-9cff-055555a1f067,all agree,L,L,L,L,train
+R0369,cbis,P_00648_LEFT_MLO,final != stage2 only,L,L,R,,train_clean
+R0370,cbis,P_01408_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0371,cbis,P_01285_RIGHT_MLO,all agree,R,R,R,,train_clean
+R0372,tompei,d941f057-8c6e-48f9-ac18-ac306901e97a,all agree,R,R,R,R,val
+R0373,cbis,P_01100_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0374,cbis,P_01391_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0375,cbis,P_01420_RIGHT_MLO,final != CSV/header only,R,L,L,,val_clean
+R0376,tompei,3d24754f-75d3-4ddc-985f-3f5f69f0f81b,all agree,L,L,L,L,train
+R0377,tompei,f7332ddd-b509-4a27-bdc1-ec8520734f1e,all agree,L,L,L,L,test
+R0378,cbis,P_00236_RIGHT_MLO,final != stage2 only,R,R,L,,train_clean
+R0379,tompei,de782184-f53b-473e-b49e-82172ed19ec7,all agree,R,R,R,R,val
+R0380,cbis,P_01820_LEFT_MLO,final != CSV/header and stage2,L,R,L,,test_official
+R0381,cbis,P_00134_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean
+R0382,cbis,P_00996_RIGHT_CC,final != CSV/header and stage2,R,L,R,,train_clean
+R0383,tompei,a7e4d7c3-fbe1-4500-8201-0d54bd02beb0,all agree,L,L,L,L,train
+R0384,cbis,P_01697_LEFT_MLO,all agree,L,L,L,,test_official
+R0385,tompei,79b9551b-c2e5-40bd-b7df-a080eec0b225,all agree,R,R,R,R,val
+R0386,cbis,P_01868_LEFT_CC,all agree,L,L,L,,test_official
+R0387,tompei,32eff8a8-5aa8-4954-9f9a-da7d2be1b352,all agree,L,L,L,L,train
+R0388,cbis,P_00190_LEFT_MLO,final != CSV/header only,L,R,R,,train_clean
+R0389,cbis,P_00440_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0390,tompei,ddc9c17f-26d8-44f9-af62-b1537635d9be,known reversed,R,R,R,R,excluded_cmmd2
+R0391,cbis,P_01224_RIGHT_MLO,all agree,R,R,R,,test_official
+R0392,cbis,P_01642_RIGHT_CC,final != CSV/header only,R,L,L,,train_clean
+R0393,cbis,P_01481_RIGHT_CC,all agree,R,R,R,,train_clean
+R0394,cbis,P_00609_RIGHT_MLO,final != CSV/header and stage2,R,L,R,,train_clean
+R0395,cbis,P_00160_LEFT_CC,final != stage2 only,L,L,R,,train_clean
+R0396,tompei,4e405256-7254-4d4b-8014-d9b590278c0b,all agree,R,R,R,R,train
+R0397,cbis,P_01387_LEFT_MLO,final != CSV/header and stage2,L,R,L,,train_clean

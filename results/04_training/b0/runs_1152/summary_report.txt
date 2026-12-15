@@ -1,0 +1,29 @@
+# command: scripts\04_training\summarise_runs.py --runs-dir results\04_training\runs_1152
+# run at 2026-12-01 23:54:00 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+3 finished runs: 0 permuted-label controls, 3 main runs | resolutions ['1152x896'] | protocols ['primary']
+
+==============================================================================
+1. Main runs: mean +- SD over seeds (AUC-ROC)
+==============================================================================
+protocol      res source target arm  seeds            val       internal       external           drop     int_sens90     ext_sens90        ext_ece  finetune_gain epochs minutes
+ primary 1152x896   cbis tompei   B      3 0.792 +- 0.014 0.701 +- 0.019 0.518 +- 0.036 0.183 +- 0.023 0.361 +- 0.041 0.128 +- 0.013 0.242 +- 0.048 0.074 +- 0.043   20.0    30.5
+
+==============================================================================
+2. Paired differences arm B - arm A, by seed
+==============================================================================
+needs both arms for the same source
+
+==============================================================================
+3. Controls with permuted training labels (AUC-ROC should scatter around 0.5)
+==============================================================================
+no control runs yet
+
+==============================================================================
+4. Cost
+==============================================================================
+                          runs  minutes_per_run  images_per_s  peak_gpu_gb
+protocol res      source                                                  
+primary  1152x896 cbis       3            30.49         20.46         7.44
+
+files: results\04_training\runs_1152

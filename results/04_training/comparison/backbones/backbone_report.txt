@@ -1,0 +1,78 @@
+# command: scripts\04_training\compare_backbones.py --table-a results\04_training\b0\summary_main\runs_table.csv --label-a B0 --table-b results\04_training\b3\summary\runs_table.csv --label-b B3 --out results\04_training\comparison\backbones
+# run at 2026-12-04 18:08:54 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+B0: 32 runs from results\04_training\b0\summary_main\runs_table.csv
+B3: 32 runs from results\04_training\b3\summary\runs_table.csv
+
+====================================================================================================
+1. B3 against B0, by source dataset and arm (mean +- SD over seeds; difference = B3 - B0; exact permutation p)
+====================================================================================================
+
+models trained on cbis, arm A: 8 seeds of B0, 8 seeds of B3
+  metric                           B0               B3  difference        p
+  val_auc               0.885 +- 0.015    0.892 +- 0.013      +0.007   0.3153
+  internal_auc          0.756 +- 0.014    0.767 +- 0.020      +0.011   0.2379
+  external_auc          0.618 +- 0.031    0.593 +- 0.058      -0.025   0.3282
+  drop                  0.138 +- 0.039    0.174 +- 0.051      +0.036   0.1341
+  internal_sens90       0.384 +- 0.032    0.427 +- 0.057      +0.044   0.0842
+  external_sens90       0.228 +- 0.057    0.226 +- 0.058      -0.002   0.9517
+  external_ece          0.177 +- 0.082    0.206 +- 0.128      +0.029   0.5983
+  finetune_gain        -0.059 +- 0.034   -0.005 +- 0.055      +0.054   0.0319
+  train_minutes         5.677 +- 2.622    9.809 +- 3.544      +4.132   0.0171
+  peak_gpu_gb           3.770 +- 0.000    7.275 +- 0.000      +3.505   0.0002
+
+models trained on cbis, arm B: 8 seeds of B0, 8 seeds of B3
+  metric                           B0               B3  difference        p
+  val_auc               0.755 +- 0.016    0.755 +- 0.007      +0.000   0.9823
+  internal_auc          0.674 +- 0.014    0.684 +- 0.014      +0.011   0.1408
+  external_auc          0.609 +- 0.020    0.527 +- 0.058      -0.083   0.0037
+  drop                  0.064 +- 0.032    0.158 +- 0.058      +0.093   0.0025
+  internal_sens90       0.308 +- 0.032    0.329 +- 0.031      +0.021   0.2068
+  external_sens90       0.245 +- 0.037    0.110 +- 0.094      -0.135   0.0030
+  external_ece          0.152 +- 0.065    0.249 +- 0.109      +0.097   0.0476
+  finetune_gain         0.009 +- 0.023    0.073 +- 0.055      +0.064   0.0107
+  train_minutes         5.254 +- 1.167    9.103 +- 2.182      +3.849   0.0005
+  peak_gpu_gb           3.770 +- 0.000    7.275 +- 0.000      +3.505   0.0002
+
+models trained on tompei, arm A: 8 seeds of B0, 8 seeds of B3
+  metric                           B0               B3  difference        p
+  val_auc               0.746 +- 0.012    0.760 +- 0.018      +0.014   0.0870
+  internal_auc          0.736 +- 0.020    0.717 +- 0.028      -0.019   0.1391
+  external_auc          0.512 +- 0.020    0.532 +- 0.019      +0.020   0.0620
+  drop                  0.224 +- 0.022    0.185 +- 0.025      -0.038   0.0078
+  internal_sens90       0.394 +- 0.058    0.342 +- 0.064      -0.052   0.1122
+  external_sens90       0.117 +- 0.020    0.147 +- 0.021      +0.030   0.0076
+  external_ece          0.228 +- 0.101    0.223 +- 0.083      -0.004   0.9225
+  finetune_gain         0.033 +- 0.024    0.059 +- 0.018      +0.027   0.0221
+  train_minutes         2.975 +- 0.708    5.919 +- 2.087      +2.945   0.0016
+  peak_gpu_gb           3.770 +- 0.000    7.276 +- 0.000      +3.505   0.0002
+
+models trained on tompei, arm B: 8 seeds of B0, 8 seeds of B3
+  metric                           B0               B3  difference        p
+  val_auc               0.727 +- 0.019    0.730 +- 0.038      +0.004   0.8085
+  internal_auc          0.712 +- 0.031    0.699 +- 0.038      -0.013   0.4517
+  external_auc          0.505 +- 0.017    0.545 +- 0.019      +0.040   0.0012
+  drop                  0.207 +- 0.043    0.154 +- 0.048      -0.053   0.0367
+  internal_sens90       0.357 +- 0.053    0.378 +- 0.084      +0.021   0.5754
+  external_sens90       0.107 +- 0.017    0.156 +- 0.030      +0.049   0.0022
+  external_ece          0.215 +- 0.096    0.236 +- 0.096      +0.021   0.6755
+  finetune_gain         0.051 +- 0.014    0.066 +- 0.015      +0.015   0.0594
+  train_minutes         2.388 +- 0.854    5.247 +- 1.500      +2.859   0.0006
+  peak_gpu_gb           3.770 +- 0.000    7.275 +- 0.000      +3.505   0.0002
+
+====================================================================================================
+2. Effect of the harmonisation (arm B - arm A, same seed) in each backbone, and its difference between backbones
+====================================================================================================
+
+models trained on cbis
+  measure                B0 (B - A)         B3 (B - A)  difference        p
+  internal_auc       -0.082 (n=8)     -0.082 (n=8)      +0.000   0.9984
+  external_auc       -0.008 (n=8)     -0.066 (n=8)      -0.057   0.0539
+  drop               -0.074 (n=8)     -0.016 (n=8)      +0.057   0.0780
+
+models trained on tompei
+  measure                B0 (B - A)         B3 (B - A)  difference        p
+  internal_auc       -0.023 (n=8)     -0.018 (n=8)      +0.006   0.8064
+  external_auc       -0.007 (n=8)     +0.013 (n=8)      +0.020   0.1627
+  drop               -0.016 (n=8)     -0.031 (n=8)      -0.015   0.5983
+
+A negative arm effect on the drop means that the harmonisation lowers the drop; the test of section 1 covers the architecture, the test of section 2 asks whether the harmonisation behaves differently in the two backbones.

@@ -1,0 +1,42 @@
+# command: scripts\04_training\summarise_runs.py --runs-dir results\04_training\runs_576_8seeds
+# run at 2026-12-01 23:52:26 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+32 finished runs: 0 permuted-label controls, 32 main runs | resolutions ['576x448'] | protocols ['primary']
+
+==============================================================================
+1. Main runs: mean +- SD over seeds (AUC-ROC)
+==============================================================================
+protocol     res source target arm  seeds            val       internal       external           drop     int_sens90     ext_sens90        ext_ece   finetune_gain epochs minutes
+ primary 576x448   cbis tompei   A      8 0.885 +- 0.015 0.756 +- 0.014 0.618 +- 0.031 0.138 +- 0.039 0.384 +- 0.032 0.228 +- 0.057 0.177 +- 0.082 -0.059 +- 0.034   14.2     5.7
+ primary 576x448   cbis tompei   B      8 0.755 +- 0.016 0.674 +- 0.014 0.609 +- 0.020 0.064 +- 0.032 0.308 +- 0.032 0.245 +- 0.037 0.152 +- 0.065  0.009 +- 0.023   13.1     5.3
+ primary 576x448 tompei   cbis   A      8 0.746 +- 0.012 0.736 +- 0.020 0.512 +- 0.020 0.224 +- 0.022 0.394 +- 0.058 0.117 +- 0.020 0.228 +- 0.101  0.033 +- 0.024   14.9     3.0
+ primary 576x448 tompei   cbis   B      8 0.727 +- 0.019 0.712 +- 0.031 0.505 +- 0.017 0.207 +- 0.043 0.357 +- 0.053 0.107 +- 0.017 0.215 +- 0.096  0.051 +- 0.014   11.6     2.4
+
+==============================================================================
+2. Paired differences arm B - arm A, by seed
+==============================================================================
+protocol     res source       metric  seeds  mean_B_minus_A    sd    min    max                                                per_seed
+ primary 576x448   cbis      val_auc      8          -0.130 0.031 -0.179 -0.088 -0.096 -0.088 -0.147 -0.179 -0.122 -0.123 -0.127 -0.159
+ primary 576x448   cbis internal_auc      8          -0.082 0.017 -0.097 -0.050 -0.076 -0.097 -0.082 -0.097 -0.068 -0.050 -0.095 -0.093
+ primary 576x448   cbis external_auc      8          -0.008 0.036 -0.053  0.056 -0.053 -0.015 +0.013 -0.026 -0.018 -0.042 +0.056 +0.017
+ primary 576x448   cbis         drop      8          -0.074 0.047 -0.152 -0.008 -0.022 -0.082 -0.095 -0.070 -0.050 -0.008 -0.152 -0.109
+ primary 576x448 tompei      val_auc      8          -0.019 0.022 -0.055  0.012 -0.026 -0.017 +0.012 +0.001 -0.055 -0.016 -0.009 -0.044
+ primary 576x448 tompei internal_auc      8          -0.023 0.031 -0.069  0.021 -0.064 +0.021 -0.028 -0.002 -0.069 -0.008 -0.010 -0.029
+ primary 576x448 tompei external_auc      8          -0.007 0.027 -0.039  0.034 +0.034 +0.023 -0.025 -0.031 -0.024 -0.039 +0.007 -0.002
+ primary 576x448 tompei         drop      8          -0.016 0.042 -0.098  0.031 -0.098 -0.003 -0.003 +0.029 -0.045 +0.031 -0.016 -0.027
+(a negative difference in 'drop' means arm B loses less when changing dataset; with three seeds read the range, not a p-value)
+
+==============================================================================
+3. Controls with permuted training labels (AUC-ROC should scatter around 0.5)
+==============================================================================
+no control runs yet
+
+==============================================================================
+4. Cost
+==============================================================================
+                         runs  minutes_per_run  images_per_s  peak_gpu_gb
+protocol res     source                                                  
+primary  576x448 cbis      16             5.47         79.45         3.77
+                 tompei    16             2.68         78.08         3.77
+
+files: results\04_training\runs_576_8seeds

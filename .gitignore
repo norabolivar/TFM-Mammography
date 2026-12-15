@@ -1,0 +1,41 @@
+# Environment and editor
+venv/
+.venv/
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Data and training runs
+data/
+runs/
+
+# LaTeX build
+thesis/*.aux
+thesis/*.bbl
+thesis/*.blg
+thesis/*.lof
+thesis/*.lot
+thesis/*.toc
+thesis/*.log
+thesis/*.out
+thesis/*.synctex.gz
+thesis/*.fls
+thesis/*.fdb_latexmk
+thesis/*.pdf
+
+# Heavy or regenerable outputs
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+results/**/smoke*/
+results/**/probe/features/
+results/**/*.png
+results/**/*.jpg
+results/**/predictions*.csv
+
+# Windows
+Thumbs.db
+desktop.ini

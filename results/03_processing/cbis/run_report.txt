@@ -1,0 +1,139 @@
+
+########################################################################
+# command: scripts\03_processing\process_dataset.py --dataset cbis --manifest manifests\cbis\manifest.csv --dicom-root data\raw\cbis_ddsm\dicom --out data\processed\cbis --overwrite
+# run at 2026-11-19 21:19:49 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1 | pydicom 3.0.2
+images selected: 3032 | already done: 0 | to process: 3032 | canvas 1152x896
+25/3032 done, 18 s elapsed
+50/3032 done, 29 s elapsed
+75/3032 done, 42 s elapsed
+100/3032 done, 53 s elapsed
+125/3032 done, 69 s elapsed
+150/3032 done, 81 s elapsed
+175/3032 done, 97 s elapsed
+200/3032 done, 111 s elapsed
+225/3032 done, 125 s elapsed
+250/3032 done, 139 s elapsed
+275/3032 done, 155 s elapsed
+300/3032 done, 168 s elapsed
+325/3032 done, 182 s elapsed
+350/3032 done, 195 s elapsed
+375/3032 done, 213 s elapsed
+400/3032 done, 224 s elapsed
+425/3032 done, 240 s elapsed
+450/3032 done, 252 s elapsed
+475/3032 done, 265 s elapsed
+500/3032 done, 276 s elapsed
+525/3032 done, 289 s elapsed
+550/3032 done, 301 s elapsed
+575/3032 done, 314 s elapsed
+600/3032 done, 327 s elapsed
+625/3032 done, 340 s elapsed
+650/3032 done, 353 s elapsed
+675/3032 done, 368 s elapsed
+700/3032 done, 377 s elapsed
+725/3032 done, 392 s elapsed
+750/3032 done, 406 s elapsed
+775/3032 done, 419 s elapsed
+800/3032 done, 428 s elapsed
+825/3032 done, 443 s elapsed
+850/3032 done, 455 s elapsed
+875/3032 done, 467 s elapsed
+900/3032 done, 480 s elapsed
+925/3032 done, 492 s elapsed
+950/3032 done, 505 s elapsed
+975/3032 done, 518 s elapsed
+1000/3032 done, 529 s elapsed
+1025/3032 done, 543 s elapsed
+1050/3032 done, 556 s elapsed
+1075/3032 done, 566 s elapsed
+1100/3032 done, 580 s elapsed
+1125/3032 done, 592 s elapsed
+1150/3032 done, 605 s elapsed
+1175/3032 done, 617 s elapsed
+1200/3032 done, 629 s elapsed
+1225/3032 done, 642 s elapsed
+1250/3032 done, 651 s elapsed
+1275/3032 done, 663 s elapsed
+1300/3032 done, 673 s elapsed
+1325/3032 done, 687 s elapsed
+1350/3032 done, 699 s elapsed
+1375/3032 done, 711 s elapsed
+1400/3032 done, 722 s elapsed
+1425/3032 done, 735 s elapsed
+1450/3032 done, 745 s elapsed
+1475/3032 done, 759 s elapsed
+1500/3032 done, 772 s elapsed
+1525/3032 done, 786 s elapsed
+1550/3032 done, 798 s elapsed
+1575/3032 done, 809 s elapsed
+1600/3032 done, 820 s elapsed
+1625/3032 done, 834 s elapsed
+1650/3032 done, 846 s elapsed
+1675/3032 done, 859 s elapsed
+1700/3032 done, 871 s elapsed
+1725/3032 done, 883 s elapsed
+1750/3032 done, 894 s elapsed
+1775/3032 done, 909 s elapsed
+1800/3032 done, 920 s elapsed
+1825/3032 done, 931 s elapsed
+1850/3032 done, 944 s elapsed
+1875/3032 done, 957 s elapsed
+1900/3032 done, 968 s elapsed
+1925/3032 done, 982 s elapsed
+1950/3032 done, 992 s elapsed
+1975/3032 done, 1005 s elapsed
+2000/3032 done, 1018 s elapsed
+2025/3032 done, 1030 s elapsed
+2050/3032 done, 1040 s elapsed
+2075/3032 done, 1053 s elapsed
+2100/3032 done, 1066 s elapsed
+2125/3032 done, 1080 s elapsed
+2150/3032 done, 1092 s elapsed
+2175/3032 done, 1102 s elapsed
+2200/3032 done, 1114 s elapsed
+2225/3032 done, 1128 s elapsed
+2250/3032 done, 1140 s elapsed
+2275/3032 done, 1151 s elapsed
+2300/3032 done, 1162 s elapsed
+2325/3032 done, 1175 s elapsed
+2350/3032 done, 1186 s elapsed
+2375/3032 done, 1200 s elapsed
+2400/3032 done, 1211 s elapsed
+2425/3032 done, 1224 s elapsed
+2450/3032 done, 1236 s elapsed
+2475/3032 done, 1248 s elapsed
+2500/3032 done, 1262 s elapsed
+2525/3032 done, 1274 s elapsed
+2550/3032 done, 1284 s elapsed
+2575/3032 done, 1296 s elapsed
+2600/3032 done, 1307 s elapsed
+2625/3032 done, 1322 s elapsed
+2650/3032 done, 1335 s elapsed
+2675/3032 done, 1346 s elapsed
+2700/3032 done, 1358 s elapsed
+2725/3032 done, 1370 s elapsed
+2750/3032 done, 1383 s elapsed
+2775/3032 done, 1395 s elapsed
+2800/3032 done, 1408 s elapsed
+2825/3032 done, 1418 s elapsed
+2850/3032 done, 1431 s elapsed
+2875/3032 done, 1444 s elapsed
+2900/3032 done, 1454 s elapsed
+2925/3032 done, 1467 s elapsed
+2950/3032 done, 1478 s elapsed
+2975/3032 done, 1493 s elapsed
+3000/3032 done, 1504 s elapsed
+3025/3032 done, 1518 s elapsed
+3032/3032 done, 1519 s elapsed
+written data\processed\cbis\processed_manifest.csv
+
+=== summary ===
+processed ok: 3032 | errors: 0 | mean 3.5 s per image
+chest-wall estimate (rows) against the CSV side assumed to match it (columns):
+side            L     R
+chest_final
+L            1029   440
+R             530  1033
+agreement with the final estimate: edge 100% | centroid 100% | stage 2 78% | CSV side 68%
+border strips trimmed in 1163 images (mean 5.4 px wide)
+bits: {16: 3032} | images with background components: 2758 | padding fraction A/B (mean): 0.24 / 0.41

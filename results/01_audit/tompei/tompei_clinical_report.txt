@@ -1,0 +1,189 @@
+# command: scripts\01_audit\audit_tompei_clinical.py --xlsx data\raw\tompei_cmmd\clinical\TOMPEI-CMMD_clinical_data_v01_20250121.xlsx --polygons results\01_audit\tompei\tompei_polygons.csv --out results\01_audit\tompei
+# run at 2026-11-28 19:53:50 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+========================================================================
+1. Counts (one row per breast; classification is per breast)
+========================================================================
+sheet merge: {'both': 2601, 'left_only': 0, 'right_only': 0} | classification disagrees between sheets: 0
+breasts 2601 | patients 1775 | duplicated breasts 0
+       patients  breasts
+part                    
+CMMD1      1026     1107
+CMMD2       749     1494
+classification by part:
+cls    Benign  Exclusion  Invisible  Malignant  Normal
+part                                                  
+CMMD1     205         12         65        493     332
+CMMD2      10         13         75        674     722
+breasts per patient by part (2 = both breasts listed):
+side     1    2
+part           
+CMMD1  945   81
+CMMD2    4  745
+class pairs in patients with two breasts:
+cls
+Malignant+Normal       667
+Invisible+Normal        72
+Normal+Normal           33
+Benign+Normal           17
+Benign+Benign           10
+Benign+Malignant         9
+Exclusion+Malignant      7
+Malignant+Malignant      3
+Exclusion+Exclusion      2
+Benign+Invisible         2
+Exclusion+Invisible      2
+Benign+Exclusion         1
+Invisible+Malignant      1
+Normal breasts by situation (contralateral breast of a lesion patient, or no lesion anywhere):
+situation  only breast listed for the patient  other breast Normal  other breast has a finding
+part                                                                                          
+CMMD1                                     232                   66                          34
+CMMD2                                       0                    0                         722
+
+========================================================================
+2. Lesions (README states 1,385 breasts with lesions, 255 benign and 1,515 malignant lesions)
+========================================================================
+breasts with at least one lesion: 1385 | lesions: 1773
+lesion count per breast: {0: 1216, 1: 1069, 2: 271, 3: 26, 4: 14, 5: 3, 6: 1, 7: 1}
+nles equals the sum of the lesion-type columns in all breasts: True
+without Exclusion breasts: benign lesions 255 (of which in malignant breasts: 9) | malignant lesions 1515
+lesions in the 25 Exclusion breasts: 3
+lesions by type and breast class:
+cls           Benign  Exclusion  Invisible  Malignant  Normal
+b_FA              27          0          0          7       0
+b_lipoma           1          0          0          0       0
+b_other_mass     133          1          0          0       0
+b_calc            60          0          0          2       0
+b_FAD             18          0          0          0       0
+b_dist             7          0          0          0       0
+m_mass             0          2          0        939       0
+m_calc             0          0          0        508       0
+m_FAD              0          0          0         15       0
+m_dist             0          0          0         53       0
+invisible          0          0        140          0       0
+so the lesion counts above are NOT breast counts: breasts with a lesion by class: {'Malignant': 1167, 'Benign': 215, 'Exclusion': 3}
+
+CMMD1: breasts 1107 | with a lesion 700 | lesions 850 (without Exclusion breasts: benign 231, of which in malignant breasts 1; malignant 617)
+  lesion count per breast: {0: 407, 1: 575, 2: 109, 3: 9, 4: 5, 5: 2}
+  lesions by type and breast class:
+cls           Benign  Exclusion  Invisible  Malignant  Normal
+b_FA              19          0          0          1       0
+b_lipoma           1          0          0          0       0
+b_other_mass     130          1          0          0       0
+b_calc            58          0          0          0       0
+b_FAD             17          0          0          0       0
+b_dist             5          0          0          0       0
+m_mass             0          1          0        379       0
+m_calc             0          0          0        213       0
+m_FAD              0          0          0          4       0
+m_dist             0          0          0         21       0
+
+CMMD2: breasts 1494 | with a lesion 685 | lesions 923 (without Exclusion breasts: benign 24, of which in malignant breasts 8; malignant 898)
+  lesion count per breast: {0: 809, 1: 494, 2: 162, 3: 17, 4: 9, 5: 1, 6: 1, 7: 1}
+  lesions by type and breast class:
+cls           Benign  Exclusion  Invisible  Malignant  Normal
+b_FA               8          0          0          6       0
+b_lipoma           0          0          0          0       0
+b_other_mass       3          0          0          0       0
+b_calc             2          0          0          2       0
+b_FAD              1          0          0          0       0
+b_dist             2          0          0          0       0
+m_mass             0          1          0        560       0
+m_calc             0          0          0        295       0
+m_FAD              0          0          0         11       0
+m_dist             0          0          0         32       0
+
+========================================================================
+3. Labels and the cohort for a benign-vs-malignant task
+========================================================================
+Normal = no identifiable lesion in the image (README: 'normal' or 'benign with no identifiable lesion location').
+Invisible = malignant by pathology, lesion not identifiable. Exclusion = image/clinical problem.
+patient-level class (any malignant > invisible > benign > normal only):
+pcls   Benign  Exclusion/other  Invisible  Malignant  Normal only
+part                                                             
+CMMD1     194               11         64        492          265
+CMMD2       0                2         75        672            0
+CMMD1 patients with no identifiable lesion in any breast: 265 of 1026 (25.8%); CMMD1 original labels are per patient,
+so these patients carry a benign/malignant label without a visible lesion (inference: mostly benign; check against the original CMMD file).
+proposed cohorts (main = Benign + Malignant breasts, i.e. a lesion is identifiable, as in CBIS-DDSM):
+cohort  excluded_quality  main  no_lesion  sens_invisible
+part                                                     
+CMMD1                 12   698        332              65
+CMMD2                 13   684        722              75
+malignant fraction of the main cohort by part: {'CMMD1': 0.706, 'CMMD2': 0.985}
+exclusion reasons: {'CV port': 7, 'Phyllodes tumor': 6, 'Presence of white objects': 3, 'Neurofibromatosis': 2, 'Foreign object at the top': 1, 'Scale is incorrect': 1, 'Image noise': 1, 'Breast augmentation': 1, 'Lower part missing': 1, 'Unclear on image/Pacemaker?': 1, 'Lymphedema': 1} | exclusion breasts that still have a lesion: 3
+
+========================================================================
+4. Subgroup variables (age and density; BI-RADS is never a model input)
+========================================================================
+age missing on the row: 729 | after filling from the patient's other row: 0
+rows with missing age by part: {'CMMD2': 729}
+age (filled) by part and class, main cohort:
+                 count  mean   std   min   25%   50%   75%   max
+part  cls                                                       
+CMMD1 Benign     205.0  42.4  10.2  17.0  37.0  43.0  48.0  84.0
+      Malignant  493.0  49.3  10.6  26.0  41.0  49.0  57.0  82.0
+CMMD2 Benign      10.0  49.1   9.5  33.0  41.8  50.5  57.0  60.0
+      Malignant  674.0  50.3  11.0  21.0  43.0  49.0  58.0  87.0
+age differs by label (confounder: age correlates with density and with malignancy; report it, do not hide it).
+density (1 fatty ... 4 extremely dense) by part and class, row %:
+density_cat          0      1      2      3      4
+part  cls                                         
+CMMD1 Benign     0.000  0.000  0.112  0.634  0.254
+      Exclusion  0.500  0.000  0.083  0.250  0.167
+      Invisible  0.000  0.000  0.015  0.677  0.308
+      Malignant  0.000  0.012  0.166  0.657  0.164
+      Normal     0.000  0.006  0.090  0.608  0.295
+CMMD2 Benign     0.000  0.000  0.000  0.800  0.200
+      Exclusion  0.231  0.000  0.000  0.615  0.154
+      Invisible  0.000  0.000  0.067  0.507  0.427
+      Malignant  0.000  0.018  0.144  0.666  0.172
+      Normal     0.000  0.014  0.140  0.644  0.202
+density, all breasts, by part (0 = missing), row %:
+density_cat      0      1      2      3      4
+part                                          
+CMMD1        0.005  0.007  0.124  0.635  0.229
+CMMD2        0.002  0.015  0.136  0.648  0.199
+BI-RADS by class:
+cls     Benign  Exclusion  Invisible  Malignant  Normal
+birads                                                 
+-1.0         0         12        132          0       7
+ 1.0         1          9          2          0    1043
+ 2.0        59          0          0         16       4
+ 3.0       112          1          2        137       0
+ 4.0        39          0          2        358       0
+ 5.0         4          3          2        656       0
+
+========================================================================
+5. Laterality notes
+========================================================================
+breasts noted 'Reversed left and right': 13 | by part {'CMMD2': 10, 'CMMD1': 3} | by class {'Normal': 8, 'Malignant': 4, 'Invisible': 1}
+ids: D1-0252_L, D1-0690_L, D1-0711_R, D2-0048_L, D2-0048_R, D2-0132_L, D2-0132_R, D2-0153_L, D2-0153_R, D2-0212_L, D2-0212_R, D2-0637_L, D2-0637_R
+
+========================================================================
+6. Coverage by TOMPEI polygons
+========================================================================
+patients with lesions in the sheet: 1363 | patients with polygons: 1363 | in both: 1363
+lesions in the sheet: 1773 | polygons: 1773 | patients with equal counts: 1363
+patients with polygons but no lesion in the sheet: []
+
+========================================================================
+7. Patient-level split of CMMD1 (a patient never appears in two partitions)
+========================================================================
+       breasts  patients  malignant  malignant_frac
+split                                              
+test       140       138       99.0           0.707
+train      419       410      295.0           0.704
+val        139       138       99.0           0.712
+all-class patients per partition (stratified by patient-level class):
+pcls   Benign  Exclusion/other  Invisible  Malignant  Normal only
+split                                                            
+test       39                2         13         99           53
+train     116                7         39        294          159
+val        39                2         12         99           53
+Hanley-McNeil standard error of an AUC of 0.80 on the CMMD1 test partition (99 malignant, 41 benign breasts): 0.037
+Hanley-McNeil standard error of an AUC of 0.80 on the whole CMMD1 main cohort (493 malignant, 205 benign breasts): 0.017
+seed=42, folds=5; expect few benign breasts in test: read the counts above before trusting any test interval
+
+written: results\01_audit\tompei\tompei_breasts.csv results\01_audit\tompei\tompei_clinical_report.txt

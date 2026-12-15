@@ -1,0 +1,30 @@
+id,first_reason,all_reasons,priority
+P_00631_RIGHT_CC,views of a breast disagree,views of a breast disagree; low coverage; retried at the lowest level; lowest coverage,True
+P_00631_RIGHT_MLO,views of a breast disagree,views of a breast disagree; low coverage; retried at the lowest level; lowest coverage,True
+P_00316_RIGHT_CC,weak contact,weak contact; lowest edge strength,True
+P_00316_RIGHT_MLO,weak contact,weak contact; lowest edge strength,True
+P_00901_RIGHT_CC,weak contact,weak contact; lowest edge strength,True
+P_01173_RIGHT_CC,weak contact,weak contact; lowest edge strength,True
+P_01445_RIGHT_CC,weak contact,weak contact; lowest edge strength,True
+P_01536_RIGHT_MLO,weak contact,weak contact; lowest edge strength,True
+P_00444_LEFT_CC,100 or more background components (noisy background),100 or more background components (noisy background); low coverage; retried at the lowest level; lowest coverage,True
+P_00846_LEFT_CC,100 or more background components (noisy background),100 or more background components (noisy background); low coverage; retried at the lowest level,True
+P_01497_LEFT_CC,100 or more background components (noisy background),100 or more background components (noisy background); low coverage; retried at the lowest level; lowest coverage,True
+P_00247_RIGHT_CC,low coverage,low coverage; retried at the lowest level; lowest coverage,True
+P_00417_RIGHT_CC,low coverage,low coverage; retried at the lowest level,True
+P_01458_LEFT_CC,low coverage,low coverage; retried at the lowest level,True
+P_01460_RIGHT_CC,low coverage,low coverage; retried at the lowest level; lowest coverage,True
+P_00126_RIGHT_CC,retried at the lowest level,retried at the lowest level,True
+P_00288_RIGHT_CC,retried at the lowest level,retried at the lowest level,True
+P_00799_RIGHT_CC,retried at the lowest level,retried at the lowest level,True
+P_01108_LEFT_CC,tiny crop or mask,tiny crop or mask,False
+P_01108_RIGHT_CC,tiny crop or mask,tiny crop or mask,False
+P_00422_LEFT_CC,tiny crop or mask,tiny crop or mask,False
+P_00245_RIGHT_MLO,random crop of 95% or more,random crop of 95% or more,False
+P_00026_LEFT_CC,random crop of 95% or more,random crop of 95% or more,False
+P_00911_LEFT_CC,random crop of 95% or more,random crop of 95% or more,False
+P_02275_LEFT_MLO,random crop of 95% or more,random crop of 95% or more,False
+P_01656_LEFT_CC,random crop of 95% or more,random crop of 95% or more,False
+P_01354_RIGHT_MLO,random crop of 95% or more,random crop of 95% or more,False
+P_00057_RIGHT_CC,random crop of 95% or more,random crop of 95% or more,False
+P_00949_LEFT_CC,random crop of 95% or more,random crop of 95% or more,False

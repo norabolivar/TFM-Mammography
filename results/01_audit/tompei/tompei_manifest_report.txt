@@ -1,0 +1,77 @@
+# command: scripts\01_audit\build_tompei_manifest.py --index results\01_audit\tompei\tompei_images_index.csv --breasts results\01_audit\tompei\tompei_breasts.csv --json-root data\raw\tompei_cmmd\annotations --out results\01_audit\tompei
+# run at 2026-11-28 19:55:01 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+========================================================================
+1. Images joined to the workbook
+========================================================================
+images 4162 | unique image_id 4162 | images not in the workbook: 0
+workbook side differs from header side: 0 | duplicated (patient, side, view): 0
+images by part: {'CMMD1': 1468, 'CMMD2': 2694}
+images by split: {'excluded_cmmd2': 2694, 'train': 838, 'test': 280, 'val': 278, 'excluded_no_lesion': 64, 'excluded_quality': 6, 'sens_invisible': 2}
+CMMD1 images in TOMPEI: 1468 (the thesis quotes 2,214 for the original CMMD1); by cohort: {'main': 1396, 'no_lesion': 64, 'excluded_quality': 6, 'sens_invisible': 2}
+CMMD1 patients: 688 | breasts: 734
+
+========================================================================
+2. Main cohort (CMMD1 Benign + Malignant) completeness and partitions
+========================================================================
+workbook main-cohort breasts: 698 | with images: 698 | without images: 0
+views per main-cohort breast: {'CC+MLO': 698}
+patients shared between partitions (must be 0): train/val 0 | train/test 0 | val/test 0
+       images  breasts  patients  malignant_frac
+split                                           
+test      280      140       138           0.707
+train     838      419       410           0.704
+val       278      139       138           0.712
+benign / malignant breasts per partition:
+label_name  benign  malignant
+split                        
+test            41         99
+train          124        295
+val             40         99
+images with sens_invisible / no_lesion / quality exclusion in CMMD1: {'excluded_no_lesion': 64, 'excluded_quality': 6, 'sens_invisible': 2} | sensitivity analysis on Invisible breasts possible with 1 breast(s)
+
+========================================================================
+3. Image-level QC flags
+========================================================================
+bits_not_8: 2 images, 2 in the main cohort
+size_not_mode: 0 images, 0 in the main cohort
+spacing_not_mode: 0 images, 0 in the main cohort
+orientation_contradicts_side: 0 images, 0 in the main cohort
+age_header_differs: 0 images, 0 in the main cohort
+reversed_lr_note: 16 images, 0 in the main cohort
+images with bits != 8:
+                                  image_id      pid view  bits cohort split
+1148  cd7756c4-7132-45b1-ae9a-41ebc26d8f93  D1-1343  MLO    16   main  test
+1149  f9fcce09-6a1a-4fe2-a5da-63b2e9ddbca7  D1-1343   CC    16   main  test
+orientation tag missing (older index or absent): 0 | view code missing: 0
+
+========================================================================
+4. Lesion polygons (JSON)
+========================================================================
+json files 1385 | names that do not match the pattern: 0 [] | views: {'MLO': 1385}
+json matched to an image: 1385 of 1385 | unmatched: []
+polygons per file equal to the workbook lesion count: 1385 of 1385 | different: []
+breasts with a JSON by cohort: {'main': 1382, 'excluded_quality': 3}
+polygon labels (all polygons): {'mass': 1075, 'calc': 570, 'dist': 60, 'FA': 34, 'FAD': 33, 'lipoma': 1}
+vertices outside the image: 657 of 200785 | files with any: 78 (coordinates are in the pixel grid of the DICOM size 1914x2294; registration still needs the overlay check)
+CMMD1 main-cohort breasts by lesion types (polygon labels, whitespace stripped) and label:
+label_name      benign  malignant
+lesion_types                     
+FA                  15          0
+FA+calc+mass         0          1
+FA+mass              1          0
+FAD                 17          3
+FAD+calc             0          1
+calc                50        119
+calc+dist+mass       0          2
+calc+mass            3         86
+dist                 4          9
+dist+mass            1         10
+lipoma               1          0
+mass               113        262
+
+========================================================================
+5. Output
+========================================================================
+written results\01_audit\tompei\tompei_manifest.csv (4162 rows, 1396 usable for the task) and results\01_audit\tompei\tompei_manifest_report.txt
+birads is stored for description only and is never a model input.

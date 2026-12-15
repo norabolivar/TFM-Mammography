@@ -1,0 +1,123 @@
+# command: scripts\04_training\paired_analysis.py --runs-dir results\04_training\runs_576_8seeds --out results\04_training\paired --subgroups --cbis-manifest manifests\cbis\manifest.csv --cbis-abnormalities manifests\cbis\abnormalities.csv --tompei-manifest manifests\tompei\tompei_manifest.csv
+# run at 2026-12-01 23:52:30 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+32 runs read
+
+====================================================================================================
+models trained on cbis: seeds [0, 1, 2, 3, 4, 5, 6, 7]
+====================================================================================================
+
+internal set: 565 images, 267 malignant, 317 patients
+  seed 0: arm A 0.752 | arm B 0.676 | B - A -0.076 [-0.129, -0.020] *
+  seed 1: arm A 0.746 | arm B 0.650 | B - A -0.097 [-0.151, -0.044] *
+  seed 2: arm A 0.745 | arm B 0.663 | B - A -0.082 [-0.135, -0.025] *
+  seed 3: arm A 0.776 | arm B 0.680 | B - A -0.097 [-0.140, -0.048] *
+  seed 4: arm A 0.745 | arm B 0.677 | B - A -0.068 [-0.118, -0.017] *
+  seed 5: arm A 0.744 | arm B 0.694 | B - A -0.050 [-0.100, +0.007]
+  seed 6: arm A 0.760 | arm B 0.665 | B - A -0.095 [-0.145, -0.044] *
+  seed 7: arm A 0.778 | arm B 0.685 | B - A -0.093 [-0.139, -0.045] *
+  mean over seeds of B - A: -0.082 [-0.115, -0.045] *
+  across the 8 seeds (paired): B - A -0.082, 95% t interval [-0.096, -0.068], exact sign-flip p = 0.0078 (smallest possible 0.0078)
+  ensemble of the 8 seeds: arm A 0.798 [0.751, 0.840] | arm B 0.705 [0.653, 0.756] | B - A -0.094 [-0.133, -0.050] *
+
+  subgroups of the internal set (seed-averaged, paired; groups with fewer than 10 images of either class are left out):
+                     group  images  malignant arm_A arm_B                 B_minus_A
+          density: 1 fatty      55         25 0.865 0.714 -0.150 [-0.245, -0.067] *
+      density: 2 scattered     220        111 0.793 0.764   -0.029 [-0.081, +0.022]
+  density: 3 heterogeneous     175         79 0.719 0.642 -0.077 [-0.150, -0.018] *
+density: 4 extremely dense     113         50 0.697 0.519 -0.178 [-0.254, -0.099] *
+lesion_type: calcification     224        107 0.678 0.568 -0.109 [-0.162, -0.053] *
+         lesion_type: mass     313        137 0.800 0.748 -0.052 [-0.089, -0.010] *
+      subtlety: 1-2 subtle     130         61 0.682 0.594 -0.088 [-0.146, -0.018] *
+               subtlety: 3     165         74 0.704 0.600 -0.105 [-0.192, -0.036] *
+     subtlety: 4-5 obvious     270        132 0.815 0.749 -0.066 [-0.111, -0.026] *
+
+external set: 1396 images, 986 malignant, 686 patients
+  seed 0: arm A 0.665 | arm B 0.612 | B - A -0.053 [-0.088, -0.019] *
+  seed 1: arm A 0.645 | arm B 0.630 | B - A -0.015 [-0.051, +0.021]
+  seed 2: arm A 0.607 | arm B 0.621 | B - A +0.013 [-0.024, +0.050]
+  seed 3: arm A 0.619 | arm B 0.593 | B - A -0.026 [-0.072, +0.022]
+  seed 4: arm A 0.603 | arm B 0.585 | B - A -0.018 [-0.059, +0.023]
+  seed 5: arm A 0.641 | arm B 0.599 | B - A -0.042 [-0.084, -0.002] *
+  seed 6: arm A 0.585 | arm B 0.642 | B - A +0.056 [+0.010, +0.105] *
+  seed 7: arm A 0.577 | arm B 0.594 | B - A +0.017 [-0.032, +0.060]
+  mean over seeds of B - A: -0.008 [-0.028, +0.010]
+  across the 8 seeds (paired): B - A -0.008, 95% t interval [-0.038, +0.021], exact sign-flip p = 0.5078 (smallest possible 0.0078)
+  ensemble of the 8 seeds: arm A 0.663 [0.631, 0.696] | arm B 0.646 [0.611, 0.681] | B - A -0.017 [-0.046, +0.010]
+
+  subgroups of the external set (seed-averaged, paired; groups with fewer than 10 images of either class are left out):
+                                       group  images  malignant arm_A arm_B               B_minus_A
+                             age_band: 40-49     526        344 0.575 0.593 +0.018 [-0.012, +0.053]
+                               age_band: <40     326        178 0.562 0.554 -0.008 [-0.050, +0.029]
+                              age_band: >=50     544        464 0.629 0.621 -0.008 [-0.045, +0.030]
+                 finding_type: calcification     338        238 0.533 0.556 +0.023 [-0.012, +0.062]
+finding_type: distortion / asymmetry / other      94         50 0.596 0.568 -0.028 [-0.098, +0.042]
+                          finding_type: mass     784        524 0.645 0.626 -0.019 [-0.045, +0.003]
+                        density: 2 scattered     210        164 0.692 0.669 -0.023 [-0.067, +0.028]
+                    density: 3 heterogeneous     908        648 0.596 0.589 -0.007 [-0.030, +0.017]
+                  density: 4 extremely dense     266        162 0.576 0.578 +0.002 [-0.039, +0.048]
+
+====================================================================================================
+models trained on tompei: seeds [0, 1, 2, 3, 4, 5, 6, 7]
+====================================================================================================
+
+internal set: 280 images, 198 malignant, 138 patients
+  seed 0: arm A 0.728 | arm B 0.664 | B - A -0.064 [-0.132, -0.000] *
+  seed 1: arm A 0.729 | arm B 0.750 | B - A +0.021 [-0.049, +0.086]
+  seed 2: arm A 0.746 | arm B 0.718 | B - A -0.028 [-0.091, +0.034]
+  seed 3: arm A 0.760 | arm B 0.759 | B - A -0.002 [-0.053, +0.049]
+  seed 4: arm A 0.762 | arm B 0.693 | B - A -0.069 [-0.128, -0.007] *
+  seed 5: arm A 0.726 | arm B 0.719 | B - A -0.008 [-0.063, +0.048]
+  seed 6: arm A 0.703 | arm B 0.693 | B - A -0.010 [-0.072, +0.056]
+  seed 7: arm A 0.731 | arm B 0.702 | B - A -0.029 [-0.088, +0.029]
+  mean over seeds of B - A: -0.023 [-0.054, +0.008]
+  across the 8 seeds (paired): B - A -0.023, 95% t interval [-0.049, +0.002], exact sign-flip p = 0.0703 (smallest possible 0.0078)
+  ensemble of the 8 seeds: arm A 0.764 [0.690, 0.836] | arm B 0.741 [0.658, 0.823] | B - A -0.023 [-0.059, +0.013]
+
+  subgroups of the internal set (seed-averaged, paired; groups with fewer than 10 images of either class are left out):
+                      group  images  malignant arm_A arm_B               B_minus_A
+            age_band: 40-49      86         56 0.689 0.660 -0.029 [-0.091, +0.037]
+              age_band: <40      70         38 0.755 0.769 +0.013 [-0.039, +0.080]
+             age_band: >=50     124        104 0.693 0.633 -0.060 [-0.120, +0.001]
+finding_type: calcification      58         36 0.665 0.687 +0.022 [-0.055, +0.101]
+         finding_type: mass     154        104 0.744 0.718 -0.026 [-0.060, +0.011]
+       density: 2 scattered      52         34 0.793 0.720 -0.073 [-0.160, +0.011]
+   density: 3 heterogeneous     178        134 0.736 0.721 -0.015 [-0.056, +0.022]
+ density: 4 extremely dense      46         26 0.655 0.643 -0.012 [-0.101, +0.072]
+
+external set: 2651 images, 1346 malignant, 1427 patients
+  seed 0: arm A 0.496 | arm B 0.529 | B - A +0.034 [+0.005, +0.062] *
+  seed 1: arm A 0.488 | arm B 0.512 | B - A +0.023 [-0.006, +0.054]
+  seed 2: arm A 0.541 | arm B 0.517 | B - A -0.025 [-0.052, +0.001]
+  seed 3: arm A 0.516 | arm B 0.485 | B - A -0.031 [-0.059, -0.003] *
+  seed 4: arm A 0.530 | arm B 0.506 | B - A -0.024 [-0.055, +0.008]
+  seed 5: arm A 0.527 | arm B 0.488 | B - A -0.039 [-0.070, -0.008] *
+  seed 6: arm A 0.513 | arm B 0.520 | B - A +0.007 [-0.018, +0.032]
+  seed 7: arm A 0.486 | arm B 0.484 | B - A -0.002 [-0.034, +0.032]
+  mean over seeds of B - A: -0.007 [-0.023, +0.009]
+  across the 8 seeds (paired): B - A -0.007, 95% t interval [-0.029, +0.015], exact sign-flip p = 0.4844 (smallest possible 0.0078)
+  ensemble of the 8 seeds: arm A 0.515 [0.488, 0.542] | arm B 0.510 [0.485, 0.537] | B - A -0.005 [-0.028, +0.018]
+
+  subgroups of the external set (seed-averaged, paired; groups with fewer than 10 images of either class are left out):
+                          group  images  malignant arm_A arm_B                 B_minus_A
+               density: 1 fatty     338        183 0.530 0.494   -0.036 [-0.085, +0.007]
+           density: 2 scattered    1030        530 0.536 0.510 -0.026 [-0.051, -0.000] *
+       density: 3 heterogeneous     799        417 0.487 0.499   +0.012 [-0.019, +0.044]
+     density: 4 extremely dense     482        214 0.468 0.478   +0.010 [-0.031, +0.050]
+     lesion_type: calcification    1173        585 0.481 0.503 +0.022 [+0.000, +0.046] *
+              lesion_type: mass    1419        717 0.540 0.509 -0.031 [-0.056, -0.007] *
+lesion_type: mass+calcification      59         44 0.548 0.535   -0.013 [-0.157, +0.148]
+           subtlety: 1-2 subtle     593        300 0.467 0.479   +0.011 [-0.017, +0.043]
+                    subtlety: 3     678        298 0.474 0.499   +0.026 [-0.005, +0.063]
+          subtlety: 4-5 obvious    1378        746 0.550 0.517 -0.033 [-0.052, -0.011] *
+
+====================================================================================================
+Drop = internal AUC-ROC minus external AUC-ROC; arm B minus arm A (internal and external images resampled independently)
+====================================================================================================
+models trained on cbis: drop of arm A 0.138, drop of arm B 0.064 (seed means); B - A -0.074 [-0.110, -0.031] * | ensembles: -0.076 [-0.122, -0.023] *
+   across the 8 seeds (paired): drop difference B - A -0.074, 95% t interval [-0.113, -0.034], exact sign-flip p = 0.0078
+models trained on tompei: drop of arm A 0.224, drop of arm B 0.207 (seed means); B - A -0.016 [-0.051, +0.017] | ensembles: -0.018 [-0.061, +0.023]
+   across the 8 seeds (paired): drop difference B - A -0.016, 95% t interval [-0.051, +0.018], exact sign-flip p = 0.3203
+
+* = the interval excludes 0. The intervals cover the sampling of the test patients for the trained models, not the randomness of training (see the spread over seeds in summarise_runs.py).
+
+report: results\04_training\paired\paired_report.txt

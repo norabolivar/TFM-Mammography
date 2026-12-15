@@ -1,0 +1,5 @@
+source,arm,n,networks_with_repeats,repeated_batches_total,min_batches,max_batches,ties_in_batches,spearman_rho,p_two_sided,p_method
+cbis,A,8,0,0,0,0,7,,,not defined
+cbis,B,8,6,590,0,220,1,-0.28743030285918214,0.4844246031746032,"exact, 40320 permutations"
+tompei,A,8,2,3,0,2,5,-0.17145691375685118,0.7142857142857143,"exact, 40320 permutations"
+tompei,B,8,8,309,17,75,0,0.5476190476190477,0.17098214285714286,"exact, 40320 permutations"

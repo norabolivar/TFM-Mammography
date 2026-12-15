@@ -1,0 +1,29 @@
+id,first_reason,all_reasons,priority
+07fa17b8-1416-429e-a498-4af57a616333,views of a breast disagree,mismatch with the header; views of a breast disagree,True
+e2dfd89e-7007-41cf-91ac-f80da9921bde,views of a breast disagree,views of a breast disagree,True
+28f95175-2978-4dce-9158-37f78d879960,suspect mask,suspect mask; tiny crop or mask; largest upscaling,True
+0bf467ea-7b8b-4071-93d4-11b427330ab6,retried at the lowest level,retried at the lowest level,True
+b4852f96-b2ff-4075-a8df-c9bd10fa88bf,retried at the lowest level,retried at the lowest level,True
+e0c1a04f-b5d1-48f1-aa10-e1c201cd9c7f,retried at the lowest level,retried at the lowest level,True
+a7c46ec8-6e10-4b8f-abe5-021b5ce5069e,retried at the lowest level,retried at the lowest level,True
+6b08a087-e2d4-4fc1-8ffb-107217c1bfab,retried at the lowest level,retried at the lowest level,True
+a3c1dc8c-3815-4fdc-8a08-1055a9c217e6,lowest edge strength,lowest edge strength,False
+c468ed9f-de76-4c63-924a-1ed450bb3025,lowest edge strength,lowest edge strength,False
+c74101af-143c-4e41-b035-c9b74127a835,lowest edge strength,lowest edge strength; largest upscaling,False
+8164d79d-2592-41a6-bc61-039669df6883,lowest edge strength,lowest edge strength,False
+dca216a8-f65c-4a44-bad7-781620048782,lowest edge strength,lowest edge strength; tiny crop or mask; largest upscaling,False
+a3883836-f7de-4743-b378-c9434c716d2a,lowest edge strength,lowest edge strength,False
+90fc31ea-f251-4064-b8f3-5a1e036737b0,tiny crop or mask,tiny crop or mask,False
+2a621a30-9a96-40c6-b92f-3d5d9a72271b,tiny crop or mask,tiny crop or mask; largest upscaling,False
+a45e07b0-b026-45d4-8ddf-8485b8a49d27,tiny crop or mask,tiny crop or mask,False
+d1506782-8954-43f9-9558-290312b2e014,tiny crop or mask,tiny crop or mask,False
+e8e89bfc-301f-48c7-ae19-c66174ea6a86,tiny crop or mask,tiny crop or mask,False
+16202fc0-feb7-4f31-8ecb-8635850c5777,tiny crop or mask,tiny crop or mask,False
+f76e4258-f637-458b-9d6b-024d97d2cc4c,tiny crop or mask,tiny crop or mask,False
+73697624-18c4-4963-aa26-d55ff35aba36,tiny crop or mask,tiny crop or mask,False
+68f2bca0-3d04-4917-a212-6ef9482d6e35,lowest coverage,lowest coverage,False
+1796acb1-46ce-45ab-89bb-24c4d83ed4b8,lowest coverage,lowest coverage,False
+e47ee180-aaf5-4948-ab10-ac95d89caab9,lowest coverage,lowest coverage,False
+98ee9768-0b5d-4d05-8a92-f03b95817d37,lowest coverage,lowest coverage,False
+a98e6c44-5147-4f6b-ae30-16a603d8d3fe,lowest coverage,lowest coverage,False
+941d0f00-42d5-4c25-832f-9062bb00ee9d,lowest coverage,lowest coverage,False

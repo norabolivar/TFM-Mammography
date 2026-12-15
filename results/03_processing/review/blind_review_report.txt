@@ -1,0 +1,20 @@
+# command: scripts\03_processing\make_blind_review.py --cbis-manifest results\03_processing\final\cbis\processed_manifest.csv --cbis-dicom-root data\raw\cbis_ddsm\dicom --tompei-manifest results\03_processing\final\tompei\processed_manifest.csv --tompei-dicom-root data\raw\tompei_cmmd\images --exclusions manifests\exclusions.csv --out results\03_processing\review
+# run at 2026-11-20 00:17:03 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+cbis: 3031 images after exclusions | types: {'all agree': 1667, 'final != CSV/header only': 692, 'final != stage2 only': 395, 'final != CSV/header and stage2': 277}
+
+tompei: 1412 images after exclusions | types: {'all agree': 1395, 'known reversed': 16, 'final != CSV/header only': 1}
+
+sample sizes:
+dataset                           type  N_population  n_sampled
+   cbis                      all agree          1667        100
+   cbis final != CSV/header and stage2           277         60
+   cbis       final != CSV/header only           692         60
+   cbis           final != stage2 only           395         60
+ tompei                      all agree          1395        100
+ tompei       final != CSV/header only             1          1
+ tompei                 known reversed            16         16
+total images to review: 397
+
+written: results\03_processing\review\blind\review.html (397 images). Open it in a browser, answer, then download answers.csv.
+keep results\03_processing\review\blind_key closed until the review is finished.

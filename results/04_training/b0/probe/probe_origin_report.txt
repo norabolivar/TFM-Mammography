@@ -1,0 +1,55 @@
+# command: /kaggle/input/datasets/norabolivarlopez/mammograms/scripts/04_training/probe_origin.py --runs-dir /kaggle/working/runs_576_8seeds --cbis-manifest /kaggle/input/datasets/norabolivarlopez/mammograms/cbis_processed_manifest.csv --cbis-root /kaggle/input/datasets/norabolivarlopez/mammograms/CBIS-DDSM --tompei-manifest /kaggle/input/datasets/norabolivarlopez/mammograms/tompei_processed_manifest.csv --tompei-root /kaggle/input/datasets/norabolivarlopez/mammograms/TOMPEI --exclusions /kaggle/input/datasets/norabolivarlopez/mammograms/exclusions.csv --cache-dir /kaggle/working/cache --out /kaggle/working/probe --include-imagenet
+# run at 2026-12-01 12:04:39 | python 3.13.16 | numpy 2.1.3 | pandas 2.3.3
+images: CBIS-DDSM 2651 | CMMD1 1396 | patients 2113
+34 models to probe
+cbis2tompei_A_s0             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_A_s1             probe AUC 0.9999 | balanced accuracy 0.999
+cbis2tompei_A_s2             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_A_s3             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_A_s4             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_A_s5             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_A_s6             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_A_s7             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_B_s0             probe AUC 1.0000 | balanced accuracy 0.999
+cbis2tompei_B_s1             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_B_s2             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_B_s3             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_B_s4             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_B_s5             probe AUC 1.0000 | balanced accuracy 0.999
+cbis2tompei_B_s6             probe AUC 1.0000 | balanced accuracy 1.000
+cbis2tompei_B_s7             probe AUC 1.0000 | balanced accuracy 1.000
+tompei2cbis_A_s0             probe AUC 1.0000 | balanced accuracy 1.000
+tompei2cbis_A_s1             probe AUC 1.0000 | balanced accuracy 0.999
+tompei2cbis_A_s2             probe AUC 1.0000 | balanced accuracy 1.000
+tompei2cbis_A_s3             probe AUC 1.0000 | balanced accuracy 0.999
+tompei2cbis_A_s4             probe AUC 0.9993 | balanced accuracy 0.997
+tompei2cbis_A_s5             probe AUC 1.0000 | balanced accuracy 1.000
+tompei2cbis_A_s6             probe AUC 1.0000 | balanced accuracy 1.000
+tompei2cbis_A_s7             probe AUC 1.0000 | balanced accuracy 0.999
+tompei2cbis_B_s0             probe AUC 1.0000 | balanced accuracy 0.999
+tompei2cbis_B_s1             probe AUC 1.0000 | balanced accuracy 1.000
+tompei2cbis_B_s2             probe AUC 1.0000 | balanced accuracy 0.999
+tompei2cbis_B_s3             probe AUC 1.0000 | balanced accuracy 0.999
+tompei2cbis_B_s4             probe AUC 1.0000 | balanced accuracy 0.999
+tompei2cbis_B_s5             probe AUC 1.0000 | balanced accuracy 1.000
+tompei2cbis_B_s6             probe AUC 1.0000 | balanced accuracy 0.999
+tompei2cbis_B_s7             probe AUC 1.0000 | balanced accuracy 1.000
+imagenet_A                   probe AUC 1.0000 | balanced accuracy 1.000
+imagenet_B                   probe AUC 1.0000 | balanced accuracy 0.999
+
+==============================================================================
+Dataset of origin from network features (AUC-ROC of the probe, mean +- SD over runs)
+==============================================================================
+                runs         probe_auc balanced_accuracy
+trained_on arm                                          
+cbis       A       8  1.0000 +- 0.0001  0.9998 +- 0.0003
+           B       8  1.0000 +- 0.0000  0.9996 +- 0.0004
+imagenet   A       1            1.0000            0.9996
+           B       1            1.0000            0.9993
+tompei     A       8  0.9999 +- 0.0002  0.9992 +- 0.0010
+           B       8  1.0000 +- 0.0000  0.9994 +- 0.0005
+
+An AUC-ROC near 1 means the features still identify the dataset. Compare arm B with arm A, and both with the ImageNet backbone (reference).
+Reference from image statistics (Section on the shortcut test): arm A 1.000 and arm B 0.999 with all features, geometry alone 1.000 and 0.924.
+
+report: /kaggle/working/probe/probe_origin_report.txt

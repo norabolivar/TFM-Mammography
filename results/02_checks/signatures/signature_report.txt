@@ -1,0 +1,74 @@
+# command: scripts\02_checks\check_processed_signatures.py --cbis-manifest results\03_processing\final\cbis\processed_manifest.csv --cbis-root data\processed\cbis --tompei-manifest results\03_processing\final\tompei\processed_manifest.csv --tompei-root data\processed\tompei --exclusions manifests\exclusions.csv --out results\02_checks\signatures
+# run at 2026-11-21 16:22:28 | python 3.11.9 | numpy 2.2.5 | pandas 2.2.3
+cbis: 2651 images | roles {'train': 1810, 'test': 565, 'val': 251, 'overlap': 25} | malignant share 0.508 | patients 1427
+tompei: 1396 images | roles {'train': 838, 'test': 280, 'val': 278} | malignant share 0.706 | patients 686
+features read from results\02_checks\signatures\signature_features.csv
+
+========================================================================
+1. Label (benign / malignant) from image statistics, inside each dataset
+========================================================================
+
+CBIS  (CV on the development partition, test on the held-out partition; AUC [95% patient-level bootstrap interval])
+arm features    model                   CV                 test
+  A        G logistic 0.569 [0.541, 0.602] 0.538 [0.470, 0.597]
+  A        G boosting 0.557 [0.529, 0.584] 0.529 [0.470, 0.579]
+  A        I logistic 0.595 [0.565, 0.623] 0.574 [0.516, 0.628]
+  A        I boosting 0.632 [0.601, 0.659] 0.609 [0.558, 0.662]
+  A        E logistic 0.588 [0.561, 0.615] 0.575 [0.524, 0.632]
+  A        E boosting 0.681 [0.653, 0.708] 0.668 [0.619, 0.720]
+  A      ALL logistic 0.635 [0.607, 0.664] 0.624 [0.568, 0.676]
+  A      ALL boosting 0.713 [0.686, 0.738] 0.666 [0.614, 0.718]
+  B        G logistic 0.584 [0.555, 0.611] 0.623 [0.568, 0.675]
+  B        G boosting 0.578 [0.554, 0.606] 0.582 [0.526, 0.633]
+  B        I logistic 0.559 [0.529, 0.586] 0.559 [0.502, 0.611]
+  B        I boosting 0.571 [0.547, 0.595] 0.567 [0.516, 0.619]
+  B        E logistic 0.579 [0.552, 0.605] 0.553 [0.503, 0.607]
+  B        E boosting 0.627 [0.602, 0.653] 0.631 [0.583, 0.682]
+  B      ALL logistic 0.610 [0.581, 0.634] 0.606 [0.556, 0.655]
+  B      ALL boosting 0.638 [0.611, 0.662] 0.625 [0.574, 0.677]
+
+TOMPEI  (CV on the development partition, test on the held-out partition; AUC [95% patient-level bootstrap interval])
+arm features    model                   CV                 test
+  A        G logistic 0.523 [0.488, 0.559] 0.603 [0.540, 0.662]
+  A        G boosting 0.523 [0.483, 0.562] 0.550 [0.471, 0.620]
+  A        I logistic 0.641 [0.595, 0.685] 0.683 [0.592, 0.770]
+  A        I boosting 0.642 [0.603, 0.682] 0.685 [0.594, 0.764]
+  A        E logistic 0.537 [0.503, 0.572] 0.601 [0.533, 0.663]
+  A        E boosting 0.536 [0.498, 0.572] 0.626 [0.551, 0.694]
+  A      ALL logistic 0.628 [0.579, 0.675] 0.685 [0.592, 0.770]
+  A      ALL boosting 0.648 [0.610, 0.685] 0.694 [0.612, 0.764]
+  B        G logistic 0.535 [0.500, 0.575] 0.609 [0.536, 0.679]
+  B        G boosting 0.511 [0.476, 0.550] 0.590 [0.513, 0.655]
+  B        I logistic 0.634 [0.594, 0.677] 0.652 [0.551, 0.739]
+  B        I boosting 0.616 [0.575, 0.657] 0.639 [0.560, 0.715]
+  B        E logistic 0.552 [0.519, 0.588] 0.564 [0.487, 0.644]
+  B        E boosting 0.509 [0.473, 0.544] 0.520 [0.448, 0.593]
+  B      ALL logistic 0.637 [0.595, 0.681] 0.662 [0.562, 0.746]
+  B      ALL boosting 0.609 [0.565, 0.646] 0.629 [0.545, 0.703]
+
+========================================================================
+2. Dataset of origin (CBIS-DDSM against CMMD1) from image statistics
+========================================================================
+arm features    model  cv_auc  balanced_accuracy  fold_min  fold_max
+  A        G logistic   0.998              0.999     0.997     1.000
+  A        G boosting   1.000              1.000     0.999     1.000
+  A        I logistic   0.998              0.991     0.997     1.000
+  A        I boosting   0.998              0.993     0.999     1.000
+  A        E logistic   0.996              0.980     0.996     0.999
+  A        E boosting   0.998              0.996     1.000     1.000
+  A      ALL logistic   0.998              0.999     0.998     1.000
+  A      ALL boosting   1.000              1.000     0.999     1.000
+  B        G logistic   0.866              0.757     0.854     0.879
+  B        G boosting   0.924              0.839     0.923     0.927
+  B        I logistic   0.994              0.981     0.994     0.998
+  B        I boosting   0.997              0.987     0.995     0.999
+  B        E logistic   0.988              0.956     0.985     0.992
+  B        E boosting   0.998              0.987     0.998     1.000
+  B      ALL logistic   0.998              0.993     0.997     1.000
+  B      ALL boosting   0.999              0.995     1.000     1.000
+
+How to read it: in 1, compare each arm B row with the arm A row of the same features; an AUC whose interval includes 0.5 carries no detectable label signal.
+With few images, cross-validation on a signal-free feature set can fall below 0.5 (the class means of the training folds and of the held-out fold are anti-correlated): when CV and test disagree, read the intervals and prefer the test value.
+In 2, an AUC near 1 means the dataset can be identified from simple statistics (the hypothesis expects this to remain after harmonisation).
+
+report: results\02_checks\signatures\signature_report.txt

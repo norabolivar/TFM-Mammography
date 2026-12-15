@@ -1,0 +1,27 @@
+# command: scripts\02_checks\check_duplicate_pairs.py --dup-dir results\02_checks\duplicates\cbis --montage 6 --manifest results\02_checks\duplicates\cbis_unmerged\manifest.csv --dicom-root data\raw\cbis_ddsm\dicom
+# run at 2026-11-29 14:28:36 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+images 3032 | image pairs of different patients with the same view and cosine >= 0.5: 89
+patient pairs by number of matched views: {1: 87, 2: 1}
+     pa      pb  views  min_cos  max_cos                                imgs
+P_01136 P_01138      2 0.618088 0.782866 P_01136_RIGHT_CC, P_01136_RIGHT_MLO
+P_01070 P_01739      1 0.674212 0.674212                     P_01070_LEFT_CC
+P_01070 P_01805      1 0.673791 0.673791                     P_01070_LEFT_CC
+P_00278 P_01739      1 0.669365 0.669365                    P_00278_RIGHT_CC
+P_00278 P_01805      1 0.657369 0.657369                    P_00278_RIGHT_CC
+P_01739 P_01805      1 0.652468 0.652468                    P_01739_RIGHT_CC
+P_00278 P_01070      1 0.643321 0.643321                    P_00278_RIGHT_CC
+P_00232 P_01805      1 0.634960 0.634960                    P_00232_RIGHT_CC
+P_00299 P_01070      1 0.627911 0.627911                    P_00299_RIGHT_CC
+P_01805 P_02133      1 0.625533 0.625533                     P_01805_LEFT_CC
+P_01805 P_02400      1 0.623507 0.623507                     P_01805_LEFT_CC
+P_00278 P_00832      1 0.613951 0.613951                    P_00278_RIGHT_CC
+P_00832 P_01070      1 0.597225 0.597225                    P_00832_RIGHT_CC
+P_00278 P_02226      1 0.595463 0.595463                    P_00278_RIGHT_CC
+P_00278 P_02133      1 0.594929 0.594929                    P_00278_RIGHT_CC
+P_00919 P_01739      1 0.593280 0.593280                    P_00919_RIGHT_CC
+P_00232 P_00278      1 0.590118 0.590118                    P_00232_RIGHT_CC
+P_01070 P_02380      1 0.588432 0.588432                     P_01070_LEFT_CC
+P_01070 P_02133      1 0.586311 0.586311                     P_01070_LEFT_CC
+P_01739 P_02400      1 0.583513 0.583513                    P_01739_RIGHT_CC
+saved 6 pair pictures in results\02_checks\duplicates\cbis
+report: results\02_checks\duplicates\cbis\duplicate_pairs_report.txt

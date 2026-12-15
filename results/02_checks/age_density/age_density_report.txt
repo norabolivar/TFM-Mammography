@@ -1,0 +1,54 @@
+# command: scripts\02_checks\check_age_density_baseline.py --manifest manifests\tompei\tompei_manifest.csv --out results\02_checks\age_density
+# run at 2026-11-20 00:04:24 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+breasts in the main cohort: 698 | benign 205 | malignant 493 | patients 686
+
+========================================================================
+1. Age and density by class
+========================================================================
+            count  mean   std   min   25%   50%   75%   max
+label_name                                                 
+benign      205.0  42.4  10.2  17.0  37.0  43.0  48.0  84.0
+malignant   493.0  49.3  10.6  26.0  41.0  49.0  57.0  82.0
+density categories (1 fatty ... 4 extremely dense) by class:
+label_name   benign  malignant
+density_cat                   
+1.0               0          6
+2.0              23         82
+3.0             130        324
+4.0              52         81
+
+========================================================================
+2. Cross-validated AUC from age and density
+========================================================================
+age          CV AUC 0.682 [0.635, 0.725]
+density      CV AUC 0.556 [0.509, 0.605]
+age+density  CV AUC 0.679 [0.638, 0.722]
+
+========================================================================
+3. Counts per age band (decides which strata are large enough: about 10 cases of each class)
+========================================================================
+whole main cohort:
+label_name  benign  malignant
+band                         
+<40             74         89
+40-49           91        172
+50-59           34        148
+60+              6         84
+
+by partition:
+label_name   benign  malignant
+split band                    
+test  <40        16         19
+      40-49      15         28
+      50-59       7         32
+      60+         3         20
+train <40        42         50
+      40-49      62        108
+      50-59      18         88
+      60+         2         49
+val   <40        16         20
+      40-49      14         36
+      50-59       9         28
+      60+         1         15
+
+report: results\02_checks\age_density\age_density_report.txt

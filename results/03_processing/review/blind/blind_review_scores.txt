@@ -1,0 +1,33 @@
+# command: scripts\03_processing\score_blind_review.py --answers results\03_processing\review\blind\answers.csv --key results\03_processing\review\blind_key\key.csv --strata results\03_processing\review\blind_key\strata.csv
+# run at 2026-11-20 00:44:31 | python 3.11.9 | numpy 2.2.5 | pandas 2.2.3
+images in the key: 397 | answered: 397 | unanswered: 0 | unclear: 0
+
+accuracy inside each type (sample), Wilson 95% interval:
+dataset                           type  reviewed           final pixel estimate              CSV / header side               stage 2 detector
+   cbis                      all agree       100 100/100 = 100.0% [96.3, 100.0] 100/100 = 100.0% [96.3, 100.0] 100/100 = 100.0% [96.3, 100.0]
+   cbis final != CSV/header and stage2        60   60/60 = 100.0% [94.0, 100.0]         0/60 = 0.0% [0.0, 6.0]         0/60 = 0.0% [0.0, 6.0]
+   cbis       final != CSV/header only        60   60/60 = 100.0% [94.0, 100.0]         0/60 = 0.0% [0.0, 6.0]   60/60 = 100.0% [94.0, 100.0]
+   cbis           final != stage2 only        60   60/60 = 100.0% [94.0, 100.0]   60/60 = 100.0% [94.0, 100.0]         0/60 = 0.0% [0.0, 6.0]
+ tompei                      all agree       100 100/100 = 100.0% [96.3, 100.0] 100/100 = 100.0% [96.3, 100.0] 100/100 = 100.0% [96.3, 100.0]
+ tompei       final != CSV/header only         1     1/1 = 100.0% [20.7, 100.0]         0/1 = 0.0% [0.0, 79.3]     1/1 = 100.0% [20.7, 100.0]
+ tompei                 known reversed        16   16/16 = 100.0% [80.6, 100.0]   16/16 = 100.0% [80.6, 100.0]   16/16 = 100.0% [80.6, 100.0]
+
+population estimate per dataset (types weighted by their population size):
+  point estimate = sum over types of (population share x accuracy in the sample).
+  lower bound = 1 - sum over types of (population share x one-sided 95% Clopper-Pearson upper bound of the error rate of the type); a type that was
+  reviewed in full has no sampling error. The bound is conservative: it adds the bounds of the types, and with no errors it is about 3 / (sample size).
+  cbis    final pixel estimate   point 100.0% | lower bound 96.2%
+  cbis    CSV / header side      point 68.0% | lower bound 65.8%
+  cbis    stage 2 detector       point 77.8% | lower bound 75.1%
+  -> cbis: the pixel-based estimate meets the 98% rule on the point estimate (100.0%)
+  tompei  final pixel estimate   point 100.0% | lower bound 97.1%
+  tompei  CSV / header side      point 99.9% | lower bound 97.0%
+  tompei  stage 2 detector       point 100.0% | lower bound 97.1%
+  -> tompei: the pixel-based estimate meets the 98% rule on the point estimate (100.0%)
+
+images where the final pixel estimate disagrees with the reviewer (look at them):
+Empty DataFrame
+Columns: [code, dataset, id, type, answer, chest_final, side, chest_stage2]
+Index: []
+
+report: results\03_processing\review\blind\blind_review_scores.txt

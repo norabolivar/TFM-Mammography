@@ -1,0 +1,68 @@
+# grid started 2026-12-01 06:38:36 | 32 jobs | resolution 576x448 | extra: -
+# grid finished 2026-12-01 06:38:36 | failed: none
+# grid started 2026-12-01 06:38:36 | 32 jobs | resolution 576x448 | extra: -
+start cbis2tompei_A_s0 at 06:38:36
+end   cbis2tompei_A_s0 | return code 0 | 636 s
+start cbis2tompei_B_s0 at 06:49:12
+end   cbis2tompei_B_s0 | return code 0 | 609 s
+start tompei2cbis_A_s0 at 06:59:21
+end   tompei2cbis_A_s0 | return code 0 | 259 s
+start tompei2cbis_B_s0 at 07:03:40
+end   tompei2cbis_B_s0 | return code 0 | 304 s
+start cbis2tompei_A_s1 at 07:08:45
+end   cbis2tompei_A_s1 | return code 0 | 283 s
+start cbis2tompei_B_s1 at 07:13:28
+end   cbis2tompei_B_s1 | return code 0 | 352 s
+start tompei2cbis_A_s1 at 07:19:19
+end   tompei2cbis_A_s1 | return code 0 | 183 s
+start tompei2cbis_B_s1 at 07:22:22
+end   tompei2cbis_B_s1 | return code 0 | 171 s
+start cbis2tompei_A_s2 at 07:25:13
+end   cbis2tompei_A_s2 | return code 0 | 282 s
+start cbis2tompei_B_s2 at 07:29:56
+end   cbis2tompei_B_s2 | return code 0 | 375 s
+start tompei2cbis_A_s2 at 07:36:10
+end   tompei2cbis_A_s2 | return code 0 | 183 s
+start tompei2cbis_B_s2 at 07:39:14
+end   tompei2cbis_B_s2 | return code 0 | 218 s
+start cbis2tompei_A_s3 at 07:42:51
+end   cbis2tompei_A_s3 | return code 0 | 627 s
+start cbis2tompei_B_s3 at 07:53:18
+end   cbis2tompei_B_s3 | return code 0 | 307 s
+start tompei2cbis_A_s3 at 07:58:25
+end   tompei2cbis_A_s3 | return code 0 | 238 s
+start tompei2cbis_B_s3 at 08:02:23
+end   tompei2cbis_B_s3 | return code 0 | 239 s
+start cbis2tompei_A_s4 at 08:06:22
+end   cbis2tompei_A_s4 | return code 0 | 376 s
+start cbis2tompei_B_s4 at 08:12:38
+end   cbis2tompei_B_s4 | return code 0 | 354 s
+start tompei2cbis_A_s4 at 08:18:33
+end   tompei2cbis_A_s4 | return code 0 | 284 s
+start tompei2cbis_B_s4 at 08:23:17
+end   tompei2cbis_B_s4 | return code 0 | 152 s
+start cbis2tompei_A_s5 at 08:25:49
+end   cbis2tompei_A_s5 | return code 0 | 261 s
+start cbis2tompei_B_s5 at 08:30:10
+end   cbis2tompei_B_s5 | return code 0 | 514 s
+start tompei2cbis_A_s5 at 08:38:45
+end   tompei2cbis_A_s5 | return code 0 | 207 s
+start tompei2cbis_B_s5 at 08:42:12
+end   tompei2cbis_B_s5 | return code 0 | 163 s
+start cbis2tompei_A_s6 at 08:44:54
+end   cbis2tompei_A_s6 | return code 0 | 260 s
+start cbis2tompei_B_s6 at 08:49:14
+end   cbis2tompei_B_s6 | return code 0 | 329 s
+start tompei2cbis_A_s6 at 08:54:43
+end   tompei2cbis_A_s6 | return code 0 | 248 s
+start tompei2cbis_B_s6 at 08:58:51
+end   tompei2cbis_B_s6 | return code 0 | 194 s
+start cbis2tompei_A_s7 at 09:02:05
+end   cbis2tompei_A_s7 | return code 0 | 628 s
+start cbis2tompei_B_s7 at 09:12:34
+end   cbis2tompei_B_s7 | return code 0 | 308 s
+start tompei2cbis_A_s7 at 09:17:41
+end   tompei2cbis_A_s7 | return code 0 | 293 s
+start tompei2cbis_B_s7 at 09:22:35
+end   tompei2cbis_B_s7 | return code 0 | 172 s
+# grid finished 2026-12-01 09:25:27 | failed: none

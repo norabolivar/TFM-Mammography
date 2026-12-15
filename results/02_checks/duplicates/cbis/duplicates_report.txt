@@ -1,0 +1,18 @@
+# command: scripts\02_checks\check_duplicates.py --manifest results\02_checks\duplicates\cbis_unmerged\manifest.csv --dicom-root data\raw\cbis_ddsm\dicom --out results\02_checks\duplicates\cbis
+# run at 2026-11-29 13:58:36 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1 | pydicom 3.0.2
+500/3032 images read
+1000/3032 images read
+1500/3032 images read
+2000/3032 images read
+2500/3032 images read
+3000/3032 images read
+images 3032 | patients 1566
+exact duplicate groups: 0
+mirrored duplicate pairs: 0 | of different patients: 0
+nearest neighbour similarity (different patient), percentiles 50/90/99/100: [0.267, 0.365, 0.523, 0.783]
+25 highest pair similarities: [0.7829999923706055, 0.6740000247955322, 0.6740000247955322, 0.6690000295639038, 0.6570000052452087, 0.6520000100135803, 0.6430000066757202, 0.6349999904632568, 0.628000020980835, 0.6259999871253967, 0.6230000257492065, 0.6179999709129333, 0.6140000224113464, 0.597000002861023, 0.5950000286102295, 0.5950000286102295, 0.5929999947547913, 0.5899999737739563, 0.5879999995231628, 0.5860000252723694, 0.5839999914169312, 0.5820000171661377, 0.578000009059906, 0.574999988079071, 0.5740000009536743] -> look for a gap between copies (near 1) and the rest
+near-duplicate pairs (cosine >= 0.9): 0 | different patients across splits: 0
+Empty DataFrame
+Columns: [a, b, pa, pb, sa, sb, cos, mirrored]
+Index: []
+report: results\02_checks\duplicates\cbis\duplicates_report.txt

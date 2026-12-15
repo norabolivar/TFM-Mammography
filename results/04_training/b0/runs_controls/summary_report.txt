@@ -1,0 +1,45 @@
+# command: scripts\04_training\summarise_runs.py --runs-dir results\04_training\runs_576_controls
+# run at 2026-12-01 23:53:59 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+6 finished runs: 6 permuted-label controls, 0 main runs | resolutions ['576x448'] | protocols ['primary']
+
+==============================================================================
+1. Main runs: mean +- SD over seeds (AUC-ROC)
+==============================================================================
+Empty DataFrame
+Columns: []
+Index: []
+
+==============================================================================
+2. Paired differences arm B - arm A, by seed
+==============================================================================
+needs both arms for the same source
+
+==============================================================================
+3. Controls with permuted training labels (AUC-ROC should scatter around 0.5)
+==============================================================================
+                      run  val_auc  internal_auc  internal_lo  internal_hi  external_auc  external_lo  external_hi
+cbis2tompei_B_permuted_s0    0.548         0.556        0.498        0.616         0.539        0.506        0.573
+cbis2tompei_B_permuted_s1    0.521         0.486        0.438        0.539         0.480        0.444        0.515
+cbis2tompei_B_permuted_s2    0.550         0.517        0.464        0.572         0.562        0.525        0.601
+tompei2cbis_B_permuted_s0    0.535         0.481        0.389        0.575         0.552        0.527        0.578
+tompei2cbis_B_permuted_s1    0.570         0.563        0.480        0.643         0.459        0.432        0.483
+tompei2cbis_B_permuted_s2    0.598         0.504        0.419        0.587         0.498        0.473        0.522
+
+mean +- SD over the control seeds:
+        seeds        internal        external
+source                                       
+cbis        3  0.520 +- 0.035  0.527 +- 0.042
+tompei      3  0.516 +- 0.042  0.503 +- 0.047
+The interval of one run covers the test sample, not the randomness of training: a network trained on shuffled labels is an arbitrary function whose AUC-ROC can sit a few points away from 0.5.
+Read the control from the spread over seeds and compare it with the main runs; a mean far from 0.5 on every seed, or one close to the main runs, would point to a leak.
+
+==============================================================================
+4. Cost
+==============================================================================
+                         runs  minutes_per_run  images_per_s  peak_gpu_gb
+protocol res     source                                                  
+primary  576x448 cbis       3             5.33         79.45         3.77
+                 tompei     3             2.09         77.14         3.77
+
+files: results\04_training\runs_576_controls

@@ -1,0 +1,4 @@
+# command: scripts\02_checks\check_duplicate_pairs.py --dup-dir results\02_checks\duplicates\tompei --montage 6 --manifest manifests\tompei\tompei_manifest.csv --dicom-root data\raw\tompei_cmmd\images --id-col image_id --path-col path
+# run at 2026-11-29 14:31:14 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+images 1396 | image pairs of different patients with the same view and cosine >= 0.5: 0
+no pairs above the threshold

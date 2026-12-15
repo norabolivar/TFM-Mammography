@@ -1,0 +1,76 @@
+
+########################################################################
+# command: scripts\03_processing\process_dataset.py --dataset tompei --manifest manifests\tompei\tompei_manifest.csv --dicom-root data\raw\tompei_cmmd\images --out data\processed\tompei --overwrite
+# run at 2026-11-19 21:45:17 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1 | pydicom 3.0.2
+images selected: 1412 | already done: 0 | to process: 1412 | canvas 1152x896
+25/1412 done, 9 s elapsed
+50/1412 done, 14 s elapsed
+75/1412 done, 21 s elapsed
+100/1412 done, 27 s elapsed
+125/1412 done, 32 s elapsed
+150/1412 done, 38 s elapsed
+175/1412 done, 44 s elapsed
+200/1412 done, 49 s elapsed
+225/1412 done, 55 s elapsed
+250/1412 done, 60 s elapsed
+275/1412 done, 66 s elapsed
+300/1412 done, 71 s elapsed
+325/1412 done, 78 s elapsed
+350/1412 done, 84 s elapsed
+375/1412 done, 89 s elapsed
+400/1412 done, 94 s elapsed
+425/1412 done, 100 s elapsed
+450/1412 done, 106 s elapsed
+475/1412 done, 112 s elapsed
+500/1412 done, 117 s elapsed
+525/1412 done, 123 s elapsed
+550/1412 done, 128 s elapsed
+575/1412 done, 134 s elapsed
+600/1412 done, 140 s elapsed
+625/1412 done, 146 s elapsed
+650/1412 done, 152 s elapsed
+675/1412 done, 158 s elapsed
+700/1412 done, 163 s elapsed
+725/1412 done, 169 s elapsed
+750/1412 done, 175 s elapsed
+775/1412 done, 181 s elapsed
+800/1412 done, 186 s elapsed
+825/1412 done, 192 s elapsed
+850/1412 done, 197 s elapsed
+875/1412 done, 203 s elapsed
+900/1412 done, 209 s elapsed
+925/1412 done, 215 s elapsed
+950/1412 done, 220 s elapsed
+975/1412 done, 226 s elapsed
+1000/1412 done, 232 s elapsed
+1025/1412 done, 238 s elapsed
+1050/1412 done, 243 s elapsed
+1075/1412 done, 248 s elapsed
+1100/1412 done, 254 s elapsed
+1125/1412 done, 260 s elapsed
+1150/1412 done, 265 s elapsed
+1175/1412 done, 270 s elapsed
+1200/1412 done, 276 s elapsed
+1225/1412 done, 283 s elapsed
+1250/1412 done, 288 s elapsed
+1275/1412 done, 293 s elapsed
+1300/1412 done, 299 s elapsed
+1325/1412 done, 306 s elapsed
+1350/1412 done, 311 s elapsed
+1375/1412 done, 317 s elapsed
+1400/1412 done, 322 s elapsed
+1412/1412 done, 324 s elapsed
+written data\processed\tompei\processed_manifest.csv
+
+=== summary ===
+processed ok: 1412 | errors: 0 | mean 1.6 s per image
+suspect masks (area outside 5-95% of the image): 1
+chest-wall estimate (rows) against the CSV side assumed to match it (columns):
+side           L    R
+chest_final
+L            762    1
+R              0  649
+agreement with the final estimate: edge 100% | centroid 100% | stage 2 100% | CSV side 100%
+TOMPEI header chest-wall side agrees with the final estimate in 100% of 1412 images
+border strips trimmed in 0 images (mean 0.0 px wide)
+bits: {8: 1410, 16: 2} | images with background components: 622 | padding fraction A/B (mean): 0.07 / 0.48

@@ -1,0 +1,154 @@
+# command: scripts\01_audit\audit_cbis_full.py --csv-dir data\raw\cbis_ddsm\csv --dicom-root data\raw\cbis_ddsm\dicom --mask-pixels --same-woman P_01138=P_01136 --seed 42 --folds 8 --out results\01_audit\cbis
+# run at 2026-11-27 16:37:48 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1
+
+========================================================================
+1. Counts and path sanity
+========================================================================
+pathology values: {'MALIGNANT': 1457, 'BENIGN': 1429, 'BENIGN_WITHOUT_CALLBACK': 682}
+path parse failures: 0
+patient_id != id in path: 0 | side mismatch: 0 | view mismatch: 0
+train: abnormality rows 2864 (mass 1318, calc 1546) | unique images 2420 | breasts 1357 | patients 1247 | images in both mass and calc files 38
+test: abnormality rows 704 (mass 378, calc 326) | unique images 641 | breasts 369 | patients 349 | images in both mass and calc files 4
+overall: patients 1565 | breasts 1707 | images 3032
+
+========================================================================
+2. Train/test overlap
+========================================================================
+patients in both: 31 of 349 test patients
+breasts in both: 19 | identical images in both: 29 (4.5% of 641 test images)
+test images from overlapping patients: 50 (7.8%)
+train images lost if those patients are removed: 64 of 2420
+identical images: 19 patients, 19 breasts, 29 images; views: {'CC': 16, 'MLO': 13}
+views per shared breast (across splits): {2: 18, 1: 1}
+shared breasts with identical image: 19 | shared breast, different views only: 0
+label agreement on identical images: 22/29
+breast-level label agreement on shared breasts: 14/19
+same type of lesion in train and test for shared patients (mass/calc): {'calc': {'test': 28, 'train': 56}, 'mass': {'test': 32, 'train': 27}}
+
+========================================================================
+3. Labels
+========================================================================
+images with benign AND malignant lesions on the same image: 33
+breasts whose views get different image-level labels: 1
+images whose only lesions are BENIGN_WITHOUT_CALLBACK: 380 | images with at least one BWC lesion: 391
+image-level malignant fraction by original split:
+               n  malignant   frac
+orig_split                        
+both          29         19  0.655
+test         612        248  0.405
+train       2391       1080  0.452
+breast-level label count (breasts): {0: 947, 1: 760}
+
+========================================================================
+4. Structure (not complete exams: only images with a retained abnormality)
+========================================================================
+images per patient: {1: 343, 2: 1083, 3: 33, 4: 106}
+views per breast: {1: 384, 2: 1322, 4: 1}
+breasts per patient: {1: 1423, 2: 142}
+images with >1 abnormality: 334 | images with both mass and calc: 71
+view x side counts: {('LEFT', 'CC'): 744, ('LEFT', 'MLO'): 815, ('RIGHT', 'CC'): 684, ('RIGHT', 'MLO'): 789}
+
+========================================================================
+5. Subgroup metadata (abnormality rows)
+========================================================================
+
+density by original split, nulls included:
+src      test  train
+density             
+0           2      0
+1          74    462
+2         287   1086
+3         227    876
+4         114    440
+density by pathology:
+pathology  BENIGN  BENIGN_WITHOUT_CALLBACK  MALIGNANT
+density                                              
+0               0                        0          2
+1             175                      157        204
+2             549                      255        569
+3             425                      219        459
+4             280                       51        223
+
+abnormality_type by original split, nulls included:
+src               test  train
+abnormality_type             
+calcification      326   1546
+mass               378   1318
+abnormality_type by pathology:
+pathology         BENIGN  BENIGN_WITHOUT_CALLBACK  MALIGNANT
+abnormality_type                                            
+calcification        658                      541        673
+mass                 771                      141        784
+
+subtlety by original split, nulls included:
+src       test  train
+subtlety             
+0            0      2
+1           38    136
+2           97    342
+3          205    759
+4          154    721
+5          210    904
+subtlety by pathology:
+pathology  BENIGN  BENIGN_WITHOUT_CALLBACK  MALIGNANT
+subtlety                                             
+0               2                        0          0
+1              77                        1         96
+2             226                        6        207
+3             404                      223        337
+4             366                      193        316
+5             354                      259        501
+
+assessment by original split, nulls included:
+src         test  train
+assessment             
+0             46    192
+1              2      1
+2             85    559
+3            109    368
+4            347   1286
+5            115    458
+assessment by pathology:
+pathology   BENIGN  BENIGN_WITHOUT_CALLBACK  MALIGNANT
+assessment                                            
+0              179                        0         59
+1                0                        0          3
+2               49                      593          2
+3              303                       72        102
+4              887                       15        731
+5               11                        2        560
+
+no patient age column in CBIS-DDSM; no race/ethnicity.
+
+========================================================================
+6. DICOM headers and masks
+========================================================================
+full images found: 3032 of 3032
+unique image sizes: 2621 | most common: {(5491, 2911): 9, (5491, 2926): 9, (5491, 2776): 8, (5491, 2671): 7, (5491, 2971): 6, (5491, 2941): 6, (5491, 2761): 5, (5491, 3121): 5}
+PhotometricInterpretation: {'MONOCHROME2': 3032} | BitsStored: {16: 3032}
+PixelSpacing missing: 3032 | distinct spacings: 0 {}
+mask status (roi column has a full-size array = roi_ok; only the cropped column has it = swapped):
+kind         calc  mass
+mask_status            
+no_fullsize     2    78
+roi_ok       1870  1618
+rows whose roi folder has more than one full-size array (ambiguous): 0
+folders resolved through the second naming convention (no 'Calc-Test_' style prefix): 380
+empty masks: 0 | masks touching image border: 101
+mask area fraction of image: {'count': 3488.0, 'mean': 0.00955, 'std': 0.02252, 'min': 5e-05, '25%': 0.00157, '50%': 0.00359, '75%': 0.00803, 'max': 0.40316}
+
+========================================================================
+7. Frozen manifest (cleaned official split)
+========================================================================
+patients shared between train_clean/val_clean and test_official (must be 0): 0
+patients shared between train_clean and val_clean (must be 0): 0
+                  images  patients  malignant_frac  bwc_any
+split                                                      
+excluded_overlap      35        22           0.429       10
+test_official        641       349           0.417       81
+train_clean         2061      1064           0.452      256
+val_clean            295       152           0.451       44
+seed=42, folds=8; test_official images = 641 (published figure: 645)
+manifest rows without a source image: 0 | resolved through the second naming convention: 230
+
+written: results\01_audit\cbis\manifest.csv, results\01_audit\cbis\abnormalities.csv, results\01_audit\cbis\audit_report.txt

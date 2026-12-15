@@ -1,0 +1,14 @@
+# command: scripts\02_checks\check_pixel_range.py --manifest manifests\tompei\tompei_manifest.csv --dicom-root data\raw\tompei_cmmd\images --n 5 --odd-bits --query use --out results\02_checks\pixel_range\tompei
+# run at 2026-11-20 00:05:57 | python 3.11.9 | numpy 2.4.6 | pandas 3.1.1 | pydicom 3.0.2
+most common bit depth: 8 | images with another bit depth: 2
+images read: 7
+                                  id  bits  dtype   max  p1  p50_nonzero     p99    p999  frac_zero  distinct  max_rel  p99_rel  p999_rel  p50nz_rel
+cd7756c4-7132-45b1-ae9a-41ebc26d8f93    16 uint16 65535 0.0      14491.0 34369.0 52064.0      0.803       901    1.000    0.524     0.794      0.221
+f9fcce09-6a1a-4fe2-a5da-63b2e9ddbca7    16 uint16 65535 0.0      15364.0 37501.0 54248.0      0.811       901    1.000    0.572     0.828      0.234
+33e1f6c3-bb9d-443c-ae44-c86a2f5a6106     8  uint8   226 0.0         39.0   132.0   174.0      0.845       227    0.886    0.518     0.682      0.153
+b4852f96-b2ff-4075-a8df-c9bd10fa88bf     8  uint8   196 0.0         11.0   122.0   154.0      0.760       195    0.769    0.478     0.604      0.043
+6363c0af-a200-47f4-92a2-ddde67217c5a     8  uint8   231 0.0         66.0   133.0   162.0      0.774       230    0.906    0.522     0.635      0.259
+16d8538d-a078-4ac7-8d32-9f68663f89e9     8  uint8   192 0.0         73.0   132.0   155.0      0.708       192    0.753    0.518     0.608      0.286
+1bc68d31-f830-4927-af5e-7fb25678a53d     8  uint8   253 0.0         34.0   131.0   169.0      0.712       253    0.992    0.514     0.663      0.133
+
+report: results\02_checks\pixel_range\tompei\pixel_range_report.txt
